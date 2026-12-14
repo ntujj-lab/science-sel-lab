@@ -3,47 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>地球科學 SEL 融入｜自然科課程研發室</title>
-  <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="catalog.css">
-  <script defer src="data.js"></script>
-  <script defer src="catalog.js?v=subject-pages"></script>
+  <title>地球科學｜學科SEL教材</title>
 </head>
-<body id="top" data-catalog-subject="地球科學">
-  <a class="skip" href="#main">跳至主要內容</a>
-  <header class="wrap top">
-    <a class="brand" href="./">自然科課程研發室</a>
-    <nav aria-label="學科導覽">
-      <a href="./">首頁</a><a href="biology.html">生物</a><a href="physics-chemistry.html">理化</a><a href="earth-science.html" aria-current="page">地球科學</a><a href="./#library">全站教材</a>
-    </nav>
-  </header>
-  <main id="main">
-    <div class="hero"><div class="wrap subject-hero">
-      <h1>地球科學 <span>SEL</span> 融入</h1>
-      <p class="intro">從天文觀測、天然災害與氣候議題出發，練習查證資訊、傾聽不同需求，並用證據說明安全與環境決定。</p>
-      <a class="button" href="#library">搜尋地球科學教材</a>
-    </div></div>
-    <section class="wrap">
-      <h2>候選課例</h2>
-      <p class="lead">下列是可優先檢視的候選活動，保留原資料的學習證據及研發狀態。</p>
-      <nav aria-label="精選教材"><a href="#material-EARTH-PLAN-EC01">傳言與安全觀測</a><a href="#material-EARTH-PLAN-EP06">安全決策演練</a><a href="#material-EARTH-PLAN-EP11">證據與觀點</a></nav>
-    </section>
-    <div class="lesson-band"><section class="wrap" id="library">
-      <h2>地球科學教材</h2>
-      <p class="lead">可搜尋活動、單元與 SEL 能力，或依融入軌別及研發狀態篩選。</p>
-      <form id="filters" role="search" aria-label="查找地球科學教材">
-        <div><label for="query">搜尋教材</label><input id="query" type="search"></div>
-        <div><label for="track">融入軌別</label><select id="track"><option value="">全部軌別</option><option>學科內容導向</option><option>課程活動導向</option></select></div>
-        <div><label for="status">狀態</label><select id="status"><option value="">全部狀態</option></select></div>
-        <button type="reset">清除條件</button>
-      </form>
-      <noscript><p>請開啟 JavaScript 以查找教材。</p></noscript>
-      <p id="result-count" role="status" aria-live="polite"></p>
-      <div id="results"></div>
-      <button type="button" id="show-more" hidden>顯示更多教材</button>
-    </section></div>
-  </main>
-  <footer><div class="wrap"><a href="#top">回到頁首</a></div></footer>
-  <main id="print-sheet" class="wrap sheet" hidden aria-label="列印版學生學習單"></main>
+<body>
+  <p>地球科學課例已移至<a href="lessons.html?subject=%E5%9C%B0%E7%90%83%E7%A7%91%E5%AD%B8">學科SEL教材</a>。</p>
+  <script>
+    const parameters = new URLSearchParams(location.search);
+    parameters.set('subject', '地球科學');
+    location.replace('lessons.html?' + parameters + location.hash);
+  </script>
 </body>
 </html>

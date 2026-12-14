@@ -23,6 +23,7 @@
 .table-frame:focus-visible { outline:3px solid #316fc5; }
 .table-frame table { border-collapse:collapse; width:100%; }
 .table-frame th,.table-frame td { text-align:left; vertical-align:top; padding:.35rem .5rem; border:1px solid var(--edge); overflow-wrap:anywhere; }
+.table-frame td { white-space:pre-line; }
 .table-frame th { background:var(--soft); }
 .sheet { padding:1rem; margin-top:1rem; border:1px solid var(--edge); }
 .sheet p { white-space:pre-wrap; overflow-wrap:anywhere; }

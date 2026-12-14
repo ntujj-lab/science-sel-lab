@@ -1,17 +1,15 @@
 'use strict';
 
-const records = window.SEL_CATALOG || [];
+const subjects = ['生物', '理化', '地球科學'];
+const records = (window.SEL_CATALOG || []).filter(record => subjects.includes(record.subject))
+  .map(record => ({ ...record, ...window.SEL_WORD_LESSONS?.[record.id] }));
 const filters = document.querySelector('#filters');
 const query = document.querySelector('#query');
 const subject = document.querySelector('#subject');
-const track = document.querySelector('#track');
-const fixedSubject = document.body.dataset.catalogSubject;
-const status = document.querySelector('#status');
+const material = document.querySelector('#material');
 const results = document.querySelector('#results');
 const more = document.querySelector('#show-more');
 const printSheet = document.querySelector('#print-sheet');
-const subjects = ['生物', '理化', '地球科學', '資優教育', '理論與策略', '通用活動', '生活案例庫', '教師資源', '研發紀錄'];
-const statuses = ['候選', '初擬', '已定稿', '已試教', '修訂中', '參考資料'];
 const pageSize = 18;
 let offset = 0;
 let matches = [];
@@ -71,25 +69,19 @@ function renderEntry(record) {
   navigation.setAttribute('aria-label', `${record.id} 教材連結`);
   navigation.append(link('此教材的連結', `#material-${record.id}`));
   if (record.related) navigation.append(link('查看對應教案', `#material-${record.related}`));
-  if (record.attachment) {
-    const attachment = link('下載原始 Word', record.attachment);
-    attachment.download = '';
-    navigation.append(attachment);
-  }
   item.append(navigation);
   if (record.worksheet) item.append(make('h3', '教師教案'));
   renderBlocks(item, record.blocks);
   if (record.worksheet) {
-    const worksheet = make('section', null, 'sheet');
-    worksheet.append(make('h3', '學生學習單'), link('開啟學習單列印版', `?worksheet=${record.id}`));
+    const worksheet = make('details', null, 'sheet');
+    worksheet.append(make('summary', '學生學習單'), link('開啟學習單列印版', `?worksheet=${record.id}`));
     renderBlocks(worksheet, record.worksheet);
     item.append(worksheet);
   }
   return item;
 }
 
-const pageRecords = fixedSubject ? records.filter(record => record.subject === fixedSubject) : records;
-const searchable = pageRecords.map(record => ({ record, text: JSON.stringify(record).normalize('NFKC').toLowerCase() }));
+const searchable = records.map(record => ({ record, text: JSON.stringify(record).normalize('NFKC').toLowerCase() }));
 
 function appendPage() {
   results.append(...matches.slice(offset, offset + pageSize).map(renderEntry));
@@ -100,44 +92,57 @@ function appendPage() {
 
 function updateResults() {
   const words = query.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
-  matches = searchable.filter(({ record, text }) => (!subject?.value || record.subject === subject.value)
-    && (!track?.value || record.track?.includes(track.value)) && (!status.value || record.status === status.value)
+  const available = searchable.filter(({ record, text }) => (!subject.value || record.subject === subject.value)
     && words.every(word => text.includes(word))).map(({ record }) => record);
+  const previous = material.value;
+  material.replaceChildren(new Option('選擇教材', ''));
+  if (subject.value || words.length) {
+    for (const record of available) material.add(new Option(`${record.title}（${record.status}）`, record.id));
+  }
+  material.disabled = material.options.length === 1;
+  if (available.some(record => record.id === previous)) material.value = previous;
   results.replaceChildren();
   offset = 0;
-  appendPage();
+  if (material.value) {
+    const item = renderEntry(available.find(record => record.id === material.value));
+    item.open = true;
+    results.append(item);
+    more.hidden = true;
+    document.querySelector('#result-count').textContent = '已開啟教材。';
+  } else if (words.length) {
+    matches = available;
+    appendPage();
+  } else {
+    more.hidden = true;
+    document.querySelector('#result-count').textContent = subject.value ? '請從教材選單開啟一份教材。' : '';
+  }
 }
 
 function openLinkedEntry() {
   const hash = location.hash.slice(1);
   if (!hash.startsWith('material-')) return;
-  const record = pageRecords.find(item => `material-${item.id}` === hash);
+  const record = records.find(item => `material-${item.id}` === hash);
   if (!record) return;
-  query.value = record.id;
-  if (subject) subject.value = '';
-  if (track) track.value = '';
-  status.value = '';
+  query.value = '';
+  subject.value = record.subject;
+  updateResults();
+  material.value = record.id;
   updateResults();
   const entry = document.getElementById(hash);
-  entry.open = true;
   entry.scrollIntoView();
 }
 
-if (subject) for (const value of subjects) subject.add(new Option(value, value));
-for (const value of statuses) status.add(new Option(value, value));
-const progress = document.querySelector('#progress-counts');
-if (progress) for (const value of statuses.slice(0, 5)) {
-  const count = make('div');
-  count.append(make('dt', value), make('dd', String(records.filter(record => record.status === value && record.subject !== '生活案例庫').length)));
-  progress.append(count);
-}
-filters.addEventListener('input', updateResults);
+for (const value of subjects) subject.add(new Option(value, value));
+filters.addEventListener('input', event => {
+  if (event.target !== material) material.value = '';
+  updateResults();
+});
 filters.addEventListener('submit', event => { event.preventDefault(); updateResults(); });
 filters.addEventListener('reset', () => setTimeout(updateResults, 0));
 more.addEventListener('click', appendPage);
 window.addEventListener('hashchange', openLinkedEntry);
 const worksheetId = new URLSearchParams(location.search).get('worksheet');
-const printable = pageRecords.find(record => record.id === worksheetId && record.worksheet);
+const printable = records.find(record => record.id === worksheetId && record.worksheet);
 if (printable) {
   const actions = make('div', null, 'print-actions');
   const print = make('button', '列印學生學習單');
@@ -151,6 +156,8 @@ if (printable) {
   document.body.classList.add('worksheet-page');
   printSheet.hidden = false;
 } else {
+  const initialSubject = new URLSearchParams(location.search).get('subject');
+  if (subjects.includes(initialSubject)) subject.value = initialSubject;
   updateResults();
   openLinkedEntry();
 }

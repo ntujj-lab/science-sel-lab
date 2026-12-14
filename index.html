@@ -6,16 +6,13 @@
   <meta name="description" content="依 CASEL 的課堂 SEL 三要素備課：支持性的班級氣氛、明確的 SEL 教學，以及將 SEL 融入學科教學。">
   <title>讓 SEL 自然發生｜自然科課程研發室</title>
   <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="catalog.css">
-  <script defer src="data.js"></script>
-  <script defer src="catalog.js?v=subject-pages"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳至主要內容</a>
   <header class="wrap top">
     <a class="brand" href="#top">自然科課程研發室</a>
     <nav aria-label="主要導覽">
-      <a href="#disciplines">學科分頁</a><a href="#library">教材資料庫</a><a href="#progress">研發進度</a><a href="#approaches">融入方式</a><a href="#lesson">自然科課例</a><a href="#planning">備課檢核</a><a href="#sources">參考依據</a>
+      <a href="lessons.html">學科SEL教材</a><a href="#approaches">融入方式</a><a href="#lesson">自然科課例</a><a href="#planning">備課檢核</a><a href="#sources">參考依據</a>
     </nav>
   </header>
   <main id="main">
@@ -24,7 +21,7 @@
         <div>
           <h1>讓 <span>SEL</span><br>自然發生</h1>
           <p class="intro">把社會情緒學習（SEL）帶進自然課。從實驗分工、證據討論到環境議題，讓學生在探究的同時，練習傾聽、調整策略與共同決策。</p>
-          <a class="button" href="#library">探索教材資料庫</a>
+          <a class="button" id="disciplines" href="lessons.html">學科SEL教材</a>
           <a class="hero-link" href="#approaches">查看課堂 SEL 三要素</a>
         </div>
         <aside class="example" aria-labelledby="example-title">
@@ -38,37 +35,10 @@
         </aside>
       </div>
     </div>
-    <section class="wrap" id="disciplines">
-      <h2>依學科找融入課例</h2>
-      <div class="cards subject-links">
-        <article class="card"><h3><a href="biology.html">生物科</a></h3><p>感覺受器、神經系統與反射作用。可查看 BIO-C01 至 BIO-C03 初擬教案。</p></article>
-        <article class="card"><h3><a href="physics-chemistry.html">理化科</a></h3><p>測量、波動、熱與能源。從實驗歷程及生活議題找候選活動。</p></article>
-        <article class="card"><h3><a href="earth-science.html">地球科學</a></h3><p>天文觀測、天然災害與氣候。從查證、安全決策與公共議題找候選活動。</p></article>
-      </div>
-    </section>
     <section class="wrap" id="progress">
-      <h2>研發進度</h2>
-      <p class="lead">BIO-C01 至 BIO-C03 已完成初擬，現階段供教師共備與檢視。其他候選活動列為待開發，試教及定稿狀態依後續紀錄更新。</p>
-      <nav aria-label="優先教案"><a href="biology.html#material-BIO-C01">BIO-C01 感覺受器</a><a href="biology.html#material-BIO-C02">BIO-C02 神經系統</a><a href="biology.html#material-BIO-C03">BIO-C03 意識行為與反射</a></nav>
-      <dl class="progress-counts" id="progress-counts"></dl>
-      <p class="note"><strong>四法雙軌。</strong> 本研發計畫採課程法、融入法、關係法、情境法。融入法包含學科內容導向及課程活動導向兩軌。下方的「課堂 SEL 三要素」採 CASEL 的課堂架構。</p>
+      <h2>自然科課程研發</h2>
+      <p class="lead">本計畫採四法雙軌。四法為課程法、融入法、關係法與情境法。融入法含學科內容導向和課程活動導向，讓學生在學習科學概念與探究的過程中練習社會情緒能力。</p>
     </section>
-    <div class="lesson-band">
-      <section class="wrap" id="library">
-        <h2>教材資料庫</h2>
-        <p class="lead">依分類、狀態或關鍵字查找。展開教案可閱讀教學流程、生活案例、評量與學生學習單。</p>
-        <form id="filters" role="search" aria-label="查找教材">
-          <div><label for="query">搜尋教材</label><input id="query" type="search" placeholder="例如 BIO-C02、注意力、自我管理"></div>
-          <div><label for="subject">分類</label><select id="subject"><option value="">全部分類</option></select></div>
-          <div><label for="status">狀態</label><select id="status"><option value="">全部狀態</option></select></div>
-          <button type="reset">清除條件</button>
-        </form>
-        <noscript><p>教材資料庫需要開啟 JavaScript。下方的原始自然科課例及備課檢核仍可閱讀。</p></noscript>
-        <p id="result-count" role="status" aria-live="polite"></p>
-        <div id="results"></div>
-        <button type="button" id="show-more" hidden>顯示更多教材</button>
-      </section>
-    </div>
     <section class="wrap" id="approaches">
       <h2>課堂 SEL 三要素</h2>
       <p class="lead">依 CASEL 的課堂架構設計自然科教學。同一堂課可以同時運用三個要素。</p>
@@ -126,6 +96,10 @@
     </section>
   </main>
   <footer><div class="wrap"><a href="#top">回到頁首</a></div></footer>
-  <main id="print-sheet" class="wrap sheet" hidden aria-label="列印版學生學習單"></main>
+  <script>
+    if (location.hash.startsWith('#material-') || location.hash === '#library' || new URLSearchParams(location.search).has('worksheet')) {
+      location.replace('lessons.html' + location.search + location.hash);
+    }
+  </script>
 </body>
 </html>
