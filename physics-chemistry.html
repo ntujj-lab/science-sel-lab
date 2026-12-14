@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>理化科 SEL 融入｜自然科課程研發室</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="catalog.css">
+  <script defer src="data.js"></script>
+  <script defer src="catalog.js"></script>
+</head>
+<body id="top" data-catalog-subject="理化">
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="wrap top">
+    <a class="brand" href="./">自然科課程研發室</a>
+    <nav aria-label="學科導覽">
+      <a href="./">首頁</a><a href="biology.html">生物</a><a href="physics-chemistry.html" aria-current="page">理化</a><a href="earth-science.html">地球科學</a><a href="./#library">全站教材</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="hero"><div class="wrap subject-hero">
+      <h1>理化科 <span>SEL</span> 融入</h1>
+      <p class="intro">從測量、波動、熱與能源等單元切入，把協商分工、根據證據修正想法、評估安全與後果放進科學探究。</p>
+      <a class="button" href="#library">搜尋理化教材</a>
+    </div></div>
+    <section class="wrap">
+      <h2>候選課例</h2>
+      <p class="lead">下列是可優先檢視的候選活動，適合教師共備時討論學科切入點與可觀察的 SEL 表現。</p>
+      <nav aria-label="精選教材"><a href="#material-PHY-PLAN-C03">聲音情緒地圖</a><a href="#material-PHY-PLAN-P01">測量不一致怎麼辦</a><a href="#material-PHY-PLAN-P02">實驗失敗再出發</a></nav>
+    </section>
+    <div class="lesson-band"><section class="wrap" id="library">
+      <h2>理化教材</h2>
+      <p class="lead">可搜尋活動、單元與 SEL 能力，或依融入軌別及研發狀態篩選。</p>
+      <form id="filters" role="search" aria-label="查找理化教材">
+        <div><label for="query">搜尋教材</label><input id="query" type="search"></div>
+        <div><label for="track">融入軌別</label><select id="track"><option value="">全部軌別</option><option>學科內容導向</option><option>課程活動導向</option></select></div>
+        <div><label for="status">狀態</label><select id="status"><option value="">全部狀態</option></select></div>
+        <button type="reset">清除條件</button>
+      </form>
+      <noscript><p>請開啟 JavaScript 以查找教材。</p></noscript>
+      <p id="result-count" role="status" aria-live="polite"></p>
+      <div id="results"></div>
+      <button type="button" id="show-more" hidden>顯示更多教材</button>
+    </section></div>
+  </main>
+  <footer><div class="wrap"><a href="#top">回到頁首</a></div></footer>
+  <main id="print-sheet" class="wrap sheet" hidden aria-label="列印版學生學習單"></main>
+</body>
+</html>

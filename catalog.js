@@ -4,6 +4,8 @@ const records = window.SEL_CATALOG || [];
 const filters = document.querySelector('#filters');
 const query = document.querySelector('#query');
 const subject = document.querySelector('#subject');
+const track = document.querySelector('#track');
+const fixedSubject = document.body.dataset.catalogSubject;
 const status = document.querySelector('#status');
 const results = document.querySelector('#results');
 const more = document.querySelector('#show-more');
@@ -86,7 +88,8 @@ function renderEntry(record) {
   return item;
 }
 
-const searchable = records.map(record => ({ record, text: JSON.stringify(record).normalize('NFKC').toLowerCase() }));
+const pageRecords = fixedSubject ? records.filter(record => record.subject === fixedSubject) : records;
+const searchable = pageRecords.map(record => ({ record, text: JSON.stringify(record).normalize('NFKC').toLowerCase() }));
 
 function appendPage() {
   results.append(...matches.slice(offset, offset + pageSize).map(renderEntry));
@@ -97,8 +100,9 @@ function appendPage() {
 
 function updateResults() {
   const words = query.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
-  matches = searchable.filter(({ record, text }) => (!subject.value || record.subject === subject.value)
-    && (!status.value || record.status === status.value) && words.every(word => text.includes(word))).map(({ record }) => record);
+  matches = searchable.filter(({ record, text }) => (!subject?.value || record.subject === subject.value)
+    && (!track?.value || record.track?.includes(track.value)) && (!status.value || record.status === status.value)
+    && words.every(word => text.includes(word))).map(({ record }) => record);
   results.replaceChildren();
   offset = 0;
   appendPage();
@@ -107,10 +111,11 @@ function updateResults() {
 function openLinkedEntry() {
   const hash = location.hash.slice(1);
   if (!hash.startsWith('material-')) return;
-  const record = records.find(item => `material-${item.id}` === hash);
+  const record = pageRecords.find(item => `material-${item.id}` === hash);
   if (!record) return;
   query.value = record.id;
-  subject.value = '';
+  if (subject) subject.value = '';
+  if (track) track.value = '';
   status.value = '';
   updateResults();
   const entry = document.getElementById(hash);
@@ -118,12 +123,13 @@ function openLinkedEntry() {
   entry.scrollIntoView();
 }
 
-for (const value of subjects) subject.add(new Option(value, value));
+if (subject) for (const value of subjects) subject.add(new Option(value, value));
 for (const value of statuses) status.add(new Option(value, value));
-for (const value of statuses.slice(0, 5)) {
+const progress = document.querySelector('#progress-counts');
+if (progress) for (const value of statuses.slice(0, 5)) {
   const count = make('div');
   count.append(make('dt', value), make('dd', String(records.filter(record => record.status === value && record.subject !== '生活案例庫').length)));
-  document.querySelector('#progress-counts').append(count);
+  progress.append(count);
 }
 filters.addEventListener('input', updateResults);
 filters.addEventListener('submit', event => { event.preventDefault(); updateResults(); });
@@ -131,13 +137,14 @@ filters.addEventListener('reset', () => setTimeout(updateResults, 0));
 more.addEventListener('click', appendPage);
 window.addEventListener('hashchange', openLinkedEntry);
 const worksheetId = new URLSearchParams(location.search).get('worksheet');
-const printable = records.find(record => record.id === worksheetId && record.worksheet);
+const printable = pageRecords.find(record => record.id === worksheetId && record.worksheet);
 if (printable) {
   const actions = make('div', null, 'print-actions');
   const print = make('button', '列印學生學習單');
   print.type = 'button';
   print.addEventListener('click', () => window.print());
-  actions.append(print, link('返回教師教案', `./#material-${printable.id}`));
+  const currentPage = location.href.split(/[?#]/)[0];
+  actions.append(print, link('返回教師教案', `${currentPage}#material-${printable.id}`));
   printSheet.append(actions, make('h1', `${printable.id} · ${printable.title}`));
   renderBlocks(printSheet, printable.worksheet);
   document.title = `${printable.id} 學生學習單｜自然科課程研發室`;
