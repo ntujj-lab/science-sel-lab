@@ -6,9 +6,9 @@
   <meta name="description" content="可查找的國內外 SEL 教案、學習單與自然科教師資源。">
   <title>SEL 外部教材資源｜自然科課程研發室</title>
   <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="sel-resources.css">
-  <script src="sel-resources-data.js" defer></script>
-  <script src="sel-resources.js" defer></script>
+  <link rel="stylesheet" href="sel-resources.css?v=ai-sel">
+  <script src="sel-resources-data.js?v=ai-sel" defer></script>
+  <script src="sel-resources.js?v=ai-sel" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳至主要內容</a>
@@ -19,12 +19,13 @@
   <main id="main">
     <div class="hero"><div class="wrap subject-hero">
       <h1><span>SEL</span> 外部教材資源</h1>
-      <p class="intro">依學科、學習階段與來源查找教案、學習單和教師指引。每筆附原始檔案連結及自然科教學建議。</p>
+      <p class="intro">依主題、學科、學習階段與來源查找教案、學習單和教師指引。每筆附來源及自然科教學建議。</p>
     </div></div>
     <section class="wrap resource-library" aria-labelledby="resource-heading">
       <h2 id="resource-heading">查找教材</h2>
       <div class="resource-controls">
-        <label>關鍵字<input id="resource-query" type="search" placeholder="例如：合作、熱傳播、氣候"></label>
+        <label>關鍵字<input id="resource-query" type="search" placeholder="例如：防洪、情緒辨識、熱傳播"></label>
+        <label>主題<select id="resource-theme"><option value="">全部主題</option><option value="ai-sel">AI × SEL 課例</option></select></label>
         <label>分類<select id="resource-category"><option value="">全部分類</option></select></label>
         <label>學習階段<select id="resource-stage"><option value="">全部階段</option></select></label>
         <label>來源地區<select id="resource-region"><option value="">全部地區</option></select></label>

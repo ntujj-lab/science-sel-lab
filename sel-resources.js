@@ -4,6 +4,7 @@ const resources = window.SEL_EXTERNAL_RESOURCES;
 const categories = ['生物', '理化', '地球科學', '通用活動', '教師資源'];
 const filters = {
   query: document.querySelector('#resource-query'),
+  theme: document.querySelector('#resource-theme'),
   category: document.querySelector('#resource-category'),
   stage: document.querySelector('#resource-stage'),
   region: document.querySelector('#resource-region')
@@ -14,6 +15,7 @@ const results = document.querySelector('#resource-results');
 for (const value of categories) filters.category.add(new Option(value, value));
 for (const value of new Set(resources.flatMap(item => item.stages))) filters.stage.add(new Option(value, value));
 for (const value of new Set(resources.map(item => item.region))) filters.region.add(new Option(value, value));
+if (new URLSearchParams(location.search).get('theme') === 'ai-sel') filters.theme.value = 'ai-sel';
 
 function element(tag, value = '', className = '') {
   const node = document.createElement(tag);
@@ -28,6 +30,14 @@ function link(label, href) {
   return anchor;
 }
 
+function activityList(title, activities) {
+  const details = element('details');
+  const steps = element('ol');
+  steps.append(...activities.map(step => element('li', step)));
+  details.append(element('summary', title), steps);
+  return details;
+}
+
 function renderResource(item) {
   const card = element('article', '', 'card resource-card');
   card.id = item.id;
@@ -35,13 +45,12 @@ function renderResource(item) {
   card.append(element('p', meta, 'resource-meta'), element('h4', item.title),
     element('p', item.provider, 'resource-meta'), element('p', item.summary),
     element('p', 'SEL 重點｜' + item.skills.join('、')));
-  const details = element('details');
-  const steps = element('ol');
-  steps.append(...item.steps.map(step => element('li', step)));
-  details.append(element('summary', '自然科教學建議'), steps);
+  if (item.ai) card.append(element('p', 'AI 運用｜' + item.ai));
+  if (item.activities) card.append(activityList('原課程流程摘要', item.activities));
   const links = element('div', '', 'resource-links');
   links.append(link('來源頁', item.source));
   if (item.file) links.append(link('來源網站 PDF', item.file));
+  if (item.materials) links.append(link(item.materials.title, item.materials.href));
   if (item.local) {
     const download = link('下載本站 PDF', item.local);
     download.download = '';
@@ -49,16 +58,18 @@ function renderResource(item) {
   }
   if (item.licenseUrl) links.append(link('授權說明', item.licenseUrl));
   if (item.module) links.append(link('對照本站 ' + item.module, 'lessons.html#material-' + item.module));
-  card.append(details, links, element('p', item.rights, 'resource-meta'));
+  card.append(activityList('自然科教學建議', item.steps), links, element('p', item.rights, 'resource-meta'));
   return card;
 }
 
 function render() {
   const terms = filters.query.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const matches = resources.filter(item => {
-    const searchText = [item.title, item.provider, item.summary, item.skills, item.steps,
+    const searchText = [item.title, item.provider, item.summary, item.skills, item.steps, item.ai, item.activities,
+      item.theme === 'ai-sel' ? 'AI × SEL 人工智慧 社會情緒學習' : '',
       item.category, item.region, item.stages, item.kind, item.module].flat().join(' ').toLocaleLowerCase();
-    return (!filters.category.value || item.category === filters.category.value)
+    return (!filters.theme.value || item.theme === filters.theme.value)
+      && (!filters.category.value || item.category === filters.category.value)
       && (!filters.stage.value || item.stages.includes(filters.stage.value))
       && (!filters.region.value || item.region === filters.region.value)
       && terms.every(term => searchText.includes(term));
@@ -82,9 +93,17 @@ function render() {
 
 filters.query.addEventListener('input', render);
 for (const select of [filters.category, filters.stage, filters.region]) select.addEventListener('change', render);
+function updateTheme() {
+  const url = new URL(location.href);
+  if (filters.theme.value) url.searchParams.set('theme', filters.theme.value);
+  else url.searchParams.delete('theme');
+  history.replaceState(null, '', url);
+  render();
+}
+filters.theme.addEventListener('change', updateTheme);
 document.querySelector('#resource-clear').addEventListener('click', () => {
   for (const field of Object.values(filters)) field.value = '';
-  render();
+  updateTheme();
   filters.query.focus();
 });
 render();

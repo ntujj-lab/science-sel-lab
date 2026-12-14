@@ -57,6 +57,13 @@ function statusLabel(record) {
   return record.status === '候選' && record.cases?.length ? `案例（${record.cases.length}）` : record.status;
 }
 
+function lessonCount(record) {
+  const lessonIds = new Set();
+  if (record.worksheet || existingById.has(record.inventory?.既有教案編號)) lessonIds.add(record.id);
+  if (existingById.get(record.related)?.worksheet) lessonIds.add(record.related);
+  return lessonIds.size + (record.cases?.length || 0);
+}
+
 function renderBlocks(target, blocks) {
   for (const block of blocks) {
     if (block.type !== 'table') {
@@ -231,12 +238,9 @@ function updateResults() {
     primary.label = '研發總表與核心策略';
     extra.label = '歷次補充盤點';
     for (const record of available) {
-      const label = statusLabel(record);
-      const empty = label === '候選' && !record.worksheet && !record.related;
-      const suffix = label.startsWith('案例') ? `　${label}`
-        : empty ? '（0）' : `（${label}）`;
-      const option = new Option(`${record.code || record.id}　${record.title}${record.priority ? '（優先）' : ''}${suffix}`, record.id);
-      if (empty) option.dataset.empty = '';
+      const total = lessonCount(record);
+      const option = new Option(`${record.code || record.id}　${record.title}${record.priority ? '　優先開發　' : ''}（${total}）`, record.id);
+      if (!total) option.dataset.empty = '';
       (record.supplemental ? extra : primary).append(option);
     }
     for (const group of [primary, extra]) if (group.children.length) material.append(group);

@@ -3,7 +3,7 @@
   align-items: end;
   display: grid;
   gap: .75rem;
-  grid-template-columns: minmax(12rem, 2fr) repeat(3, minmax(7rem, 1fr)) auto;
+  grid-template-columns: minmax(12rem, 2fr) repeat(4, minmax(7rem, 1fr)) auto;
 }
 .resource-controls label { display: grid; gap: .25rem; font-weight: 650; }
 .resource-controls input, .resource-controls select, .resource-controls button {
@@ -25,6 +25,6 @@
 .resource-card ol { padding-inline-start: 1.5rem; }
 .resource-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .85rem; }
 .resource-links a { display: inline-block; }
-@media (max-width: 880px) { .resource-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1040px) { .resource-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .resource-cards, .resource-controls { grid-template-columns: 1fr; } }
 

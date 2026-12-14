@@ -2,6 +2,90 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id: 'ai-sel-happiness', theme: 'ai-sel', category: '通用活動', region: '臺灣', stages: ['國小高年級'], language: '中文', kind: '藝術跨域教案',
+    title: '藝起幸福探索之旅', provider: '桃園市大忠國小、大竹國小 · 臺灣藝術教育網',
+    summary: '原課程共 20 節，從閱讀與音樂出發，結合表情演繹、生成圖像與歌曲，讓學生覺察情緒並練習正向表達。',
+    skills: ['自我覺察', '自我管理', '社會覺察'],
+    ai: 'Poe、Canva 生成情境圖，Suno 生成歌曲。',
+    activities: ['讀文本、聆聽音樂，交流對旋律與文字的感受。', '演繹表情並討論它可能傳遞的情緒。', '用生成圖像製作情緒繪本，再用歌曲分享正向行動。'],
+    steps: ['給小組同一短段音檔，分欄記錄聲音特徵與個人感受。', '比較不同組的描述，詢問對方如何理解同一段聲音。', '以查得到的聲音特徵支持觀察，並保留學生自願分享感受的選擇。'],
+    source: 'https://ed.arte.gov.tw/ch/content/m_108syllabus_content.aspx?AE_SNID=230',
+    file: 'https://ed.arte.gov.tw/uploadfile/Design/230_202412191643738.pdf',
+    rights: '教案 PDF 由臺灣藝術教育網提供。'
+  },
+  {
+    id: 'ai-sel-chonglin-eq', theme: 'ai-sel', category: '通用活動', region: '臺灣', stages: ['國中'], language: '中文', kind: '跨域課例',
+    title: '與情緒共存（EQ）', provider: '新北市崇林國中 AI 小隊 · EQ × AQ × IQ 課程',
+    summary: '以英語繪本和課文為媒介，讓學生理解情緒、辨認自己的感受，並練習調適。',
+    skills: ['自我覺察', '自我管理'],
+    ai: '運用 Canva、Suno 提供視覺和聲音創作的素材。',
+    activities: ['以英語繪本及課文引出角色情境。', '依作品線索辨認角色感受。', '連結生活經驗，討論可以採取的情緒調適方法。'],
+    steps: ['提供虛構的實驗失敗情境，請學生辨識角色可能遇到的困難。', '讀取教師提供的 AI 回應範例，辨認哪些說法能承接感受，又能釐清實驗問題。', '請學生用自己的話提出一項可執行的重測或求助策略。'],
+    source: 'https://sites.google.com/mail.ntcu.edu.tw/esa/%E5%84%AA%E8%89%AF%E6%95%99%E6%A1%88/114%E5%B9%B4/pbl%E5%AD%B8%E7%BF%92%E7%B5%84-%E5%9C%8B%E4%B8%AD%E7%B5%84',
+    file: 'https://drive.google.com/uc?id=1rgYwlKSjduNe8_kAr51UY61Z-ssCkgqr&export=download',
+    rights: 'PDF 由教育部績優教案頁公開連結。'
+  },
+  {
+    id: 'ai-sel-chonglin-aq', theme: 'ai-sel', category: '生物', region: '臺灣', stages: ['國中'], language: '中文', kind: '自然科跨域課例',
+    title: '植物調查局：校園生態紀錄（AQ）', provider: '新北市崇林國中 AI 小隊 · EQ × AQ × IQ 課程',
+    summary: '以校園植物多樣性為主題，將植物知識、校園觀察及數位工具結合成探索專題。',
+    skills: ['人際關係技巧', '負責任的決定'], module: 'BIO53',
+    ai: '原公開簡介以數位支持的植物探索為主。下列 AI 辨識查證是本站的轉用建議。',
+    activities: ['觀察校園植物，結合課堂學習與 VR 理解植物構造。', '分組設計植物紀錄 APP，實地踏查並製作生態地圖。', '發表各組調查結果和 APP 設計。'],
+    steps: ['分工拍攝或描繪植物特徵，記錄葉序、葉形或花果。', '把 AI 建議的名稱當作候選，與圖鑑、實物特徵互相查證。', '若小組意見不同，先重述各方依據，再將證據不足的樣本標為待確認。'],
+    source: 'https://sites.google.com/mail.ttcjhs.ntpc.edu.tw/3q-power/%E9%A6%96%E9%A0%81',
+    file: 'https://lgt.ntpc.edu.tw/TeachPlanFile/2024/plan/611_%E6%95%99%E6%A1%88.pdf',
+    rights: '公開 PDF 由新北市資訊科技優良教案徵選平台提供。'
+  },
+  {
+    id: 'ai-sel-chonglin-iq', theme: 'ai-sel', category: '教師資源', region: '臺灣', stages: ['國中'], language: '中文', kind: '自然探究專題課例',
+    title: '三人行，AI 為我師：自然探究專題（IQ）', provider: '新北市崇林國中 AI 小隊 · EQ × AQ × IQ 課程',
+    summary: '從生活中的現象提出研究問題，進行實驗設計與數據整理，最後形成有結構的小論文。',
+    skills: ['自我管理', '人際關係技巧', '負責任的決定'],
+    ai: '以生成式 AI 輔助查找文獻、整理數據及寫作。',
+    activities: ['觀察生活現象，找出可檢驗的研究問題。', '規劃實驗與合作分工，再整理觀察資料。', '結合文獻與數據撰寫探究報告。'],
+    steps: ['小組先寫問題與初步實驗設計，再請 AI 提出可檢查的追問。', '把 AI 回應中的數據與文獻線索對回原始觀察及實際來源。', '說明採用或修正哪一項建議，留下分工與證據判斷紀錄。'],
+    source: 'https://flipedu.parenting.com.tw/teacher_resource/556',
+    materials: {title: '崇林國中課程專頁', href: 'https://sites.google.com/mail.ttcjhs.ntpc.edu.tw/3q-power/%E9%A6%96%E9%A0%81'},
+    rights: '課程介紹公開，教案附件由原站提供，下載需登入。'
+  },
+  {
+    id: 'ai-sel-flood', theme: 'ai-sel', category: '地球科學', region: '國外', stages: ['國中'], language: '英文', kind: '自然科教案 · 50 分鐘',
+    title: 'AI 如何協助社區防洪？', provider: 'Stanford CRAFT · Google Research · AI Quests',
+    summary: '適合 11–14 歲。以 Market Marshes 遊戲查讀降雨、地形等資訊，體會資料缺漏如何改變淹水預測與社區決策。',
+    skills: ['社會覺察', '負責任的決定'], module: 'EAR19',
+    ai: '在模擬活動中整理資料、訓練及檢測洪水預測模型。',
+    activities: ['認識洪水風險及預測所需的資料。', '操作 Market Marshes，比較選用不同資料後的模型結果。', '討論預測的限制和人應負責的決策。'],
+    steps: ['讀取臺灣的公開雨量與地形資料，指出哪項證據支持風險判斷，並標出資料缺口。', '分別重述居民、交通或防災人員的需求。', '根據資料提出預警或查證建議，交代目前能下的結論及其限制。'],
+    source: 'https://craft.stanford.edu/resource/how-can-ai-help-a-community-prepare-for-a-flood/',
+    file: 'https://docs.google.com/document/d/16RPzIXPWj2_yJV5RO_5OUOONAFvm_iYoCxR8kjlvNHU/export?format=pdf',
+    rights: '教師指引來自原課程所連結的 Google 文件，遊戲入口見來源頁。'
+  },
+  {
+    id: 'ai-sel-emotion-recognition', theme: 'ai-sel', category: '生物', region: '國外', stages: ['國中'], language: '英文', kind: 'AI 素養教案',
+    title: 'AI 能辨識人的情緒嗎？', provider: '捷克 AI Curriculum · Eva Nečasová · Emotion Recognition',
+    summary: '原為社會領域 AI 素養教材，介紹臉部情緒辨識方法，並討論文字情感分析、誤判與倫理問題。',
+    skills: ['社會覺察', '負責任的決定'], module: 'BIO15',
+    ai: '使用臉部表情分析與文字情感分析結果討論模型限制。',
+    activities: ['先討論人如何從臉部或語句解讀情緒。', '對照不同表情或句子的模型輸出。', '辨識模型何時可能誤判，討論使用結果的限制。'],
+    steps: ['用虛構文字情境或教師準備的示例，分辨可觀察的線索和對感受的推測。', '比較人與模型的判讀，標示仍缺的情境。', '請同伴說明不同解釋，寫出一項不宜由 AI 結果直接決定的做法。'],
+    source: 'https://kurikulum.aidetem.cz/en',
+    file: 'https://kurikulum.aidetem.cz/metodikyeng/digicomp/Digi-competence-AI_social-studies-04_lesson-plan.pdf',
+    rights: '原始教案與其授權聲明見 PDF。'
+  },
+  {
+    id: 'ai-sel-friendship', theme: 'ai-sel', category: '通用活動', region: '國外', stages: ['國中'], language: '英文', kind: '數位素養教案 · 20 分鐘',
+    title: 'AI 聊天機器人與友誼', provider: 'Common Sense Education · AI Chatbots & Friendship',
+    summary: '原課程以八年級為對象，引導學生比較 AI 聊天機器人的回應與真實人際支持，辨認朋友的特質。',
+    skills: ['人際關係技巧', '負責任的決定'],
+    ai: '分析教案提供的聊天機器人對話情境。',
+    activities: ['辨認朋友具備的特質。', '從腳本探索聊天機器人如何模擬友善互動。', '討論何時需要人際支持，練習求助判斷。'],
+    steps: ['以實驗分組出現歧見為例，讀取虛構對話。', '區分 AI 可協助整理說法的部分，以及需要由同學或教師確認的事項。', '寫一句向隊友釐清分工的問句，演練合理的求助方式。'],
+    source: 'https://www.commonsense.org/education/digital-literacy/ai-chatbots-friendship',
+    materials: {title: '英國版教案與列印頁', href: 'https://www.commonsense.org/education/uk/digital-citizenship/lesson/ai-chatbots-friendship'},
+    rights: '原站提供公開教案網頁，完整投影片及學習單需以原站帳號取得。'
+  },
+  {
     id: 'ecosystem-dynamics', category: '生物', region: '國外', stages: ['國中'], language: '英文', kind: '單元架構',
     title: '生態系動態與生物多樣性', provider: 'OpenSciEd · 7.5 Ecosystem Dynamics',
     summary: '從棕櫚油種植與紅毛猩猩棲地切入，比較生態調查與農民生計的資料。原檔是單元流程；完整教材由來源頁提供。',
