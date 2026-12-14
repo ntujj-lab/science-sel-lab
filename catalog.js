@@ -1,10 +1,31 @@
 'use strict';
 
-const subjects = ['生物', '理化', '地球科學'];
-const records = (window.SEL_CATALOG || []).filter(record => subjects.includes(record.subject))
-  .map(record => ({ ...record, ...window.SEL_WORD_LESSONS?.[record.id] }));
+const curriculum = window.SEL_CURRICULUM || {modules: [], strategies: [], notes: []};
+const subjects = ['生活', '自然', '生物', '理化', '物理', '地球科學', '核心策略'];
+const original = (window.SEL_CATALOG || []).filter(record => subjects.includes(record.subject));
+const existingById = new Map(original.map(record => [record.id, record]));
+const modules = curriculum.modules.map(row => {
+  const id = row.既有教案編號 || row.盤點編號;
+  const existing = existingById.get(id);
+  return {
+    ...existing, ...window.SEL_WORD_LESSONS?.[id], id, code: row.盤點編號,
+    title: row.SEL融入活動, subject: row.學科, stage: row.學習階段,
+    unit: row.課程單元, status: existing?.status || row.研發狀態,
+    priority: row.開發優先 === '優先', inventory: row,
+    source: '國小國中自然科SEL課程研發總表・220模組總表', blocks: window.SEL_WORD_LESSONS?.[id]?.blocks || existing?.blocks || []
+  };
+});
+const masterIds = new Set(modules.map(record => record.id));
+const strategies = curriculum.strategies.map(row => ({
+  id: row.策略編號, title: row.策略, subject: '核心策略', status: '策略參考',
+  source: '國小國中自然科SEL課程研發總表・20核心策略',
+  blocks: ['具體運用方式', '適合單元', 'CASEL能力'].map(key => ({type: 'paragraph', text: `${key}　${row[key]}`}))
+}));
+const supplements = original.filter(record => !masterIds.has(record.id)).map(record => ({...record, supplemental: true}));
+const records = [...modules, ...strategies, ...supplements];
 const filters = document.querySelector('#filters');
 const query = document.querySelector('#query');
+const stage = document.querySelector('#stage');
 const subject = document.querySelector('#subject');
 const material = document.querySelector('#material');
 const results = document.querySelector('#results');
@@ -57,9 +78,10 @@ function renderBlocks(target, blocks) {
 function renderEntry(record) {
   const item = make('details', null, 'entry');
   item.id = `material-${record.id}`;
-  item.append(make('summary', `${record.id} · ${record.title}`));
+  const code = record.code && record.code !== record.id ? `${record.code} / ${record.id}` : record.id;
+  item.append(make('summary', `${code} · ${record.title}`));
   const tags = make('p');
-  for (const value of [record.subject, record.status, record.grade, record.unit, record.track, record.duration].filter(Boolean)) {
+  for (const value of [record.stage, record.subject, record.status, record.priority && '優先開發', record.supplemental && '補充盤點', record.unit, record.track, record.duration].filter(Boolean)) {
     tags.append(make('span', value, 'tag'));
   }
   item.append(tags);
@@ -70,6 +92,16 @@ function renderEntry(record) {
   navigation.append(link('此教材的連結', `#material-${record.id}`));
   if (record.related) navigation.append(link('查看對應教案', `#material-${record.related}`));
   item.append(navigation);
+  if (record.inventory) {
+    const row = record.inventory;
+    const inventory = make('dl', null, 'inventory');
+    for (const [label, value] of [
+      ['策略', row.運用策略], ['CASEL 能力', row.CASEL能力], ['總表學期', row.學期],
+      ['總表研發狀態', row.研發狀態], ['融入軌道', row.融入軌道], ['課綱代碼', row['課綱代碼（待核）'] || '待核對']
+    ]) inventory.append(make('dt', label), make('dd', value));
+    item.append(inventory);
+    if (!record.blocks.length) item.append(make('p', '本項為候選模組，教案與學習單待補。'));
+  }
   if (record.worksheet) item.append(make('h3', '教師教案'));
   renderBlocks(item, record.blocks);
   if (record.worksheet) {
@@ -93,11 +125,19 @@ function appendPage() {
 function updateResults() {
   const words = query.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
   const available = searchable.filter(({ record, text }) => (!subject.value || record.subject === subject.value)
+    && (!stage.value || record.stage === stage.value)
     && words.every(word => text.includes(word))).map(({ record }) => record);
   const previous = material.value;
   material.replaceChildren(new Option('選擇教材', ''));
-  if (subject.value || words.length) {
-    for (const record of available) material.add(new Option(`${record.title}（${record.status}）`, record.id));
+  if (subject.value || stage.value || words.length) {
+    const primary = make('optgroup');
+    const extra = make('optgroup');
+    primary.label = '研發總表與核心策略';
+    extra.label = '歷次補充盤點';
+    for (const record of available) {
+      (record.supplemental ? extra : primary).append(new Option(`${record.code || record.id}　${record.title}${record.priority ? '（優先）' : ''}（${record.status}）`, record.id));
+    }
+    for (const group of [primary, extra]) if (group.children.length) material.append(group);
   }
   material.disabled = material.options.length === 1;
   if (available.some(record => record.id === previous)) material.value = previous;
@@ -114,25 +154,30 @@ function updateResults() {
     appendPage();
   } else {
     more.hidden = true;
-    document.querySelector('#result-count').textContent = subject.value ? '請從教材選單開啟一份教材。' : '';
+    document.querySelector('#result-count').textContent = (subject.value || stage.value)
+      ? (available.length ? '請從教材選單開啟一份教材。' : '這個學習階段與學科沒有相符教材。') : '';
   }
 }
 
 function openLinkedEntry() {
   const hash = location.hash.slice(1);
   if (!hash.startsWith('material-')) return;
-  const record = records.find(item => `material-${item.id}` === hash);
+  const record = records.find(item => `material-${item.id}` === hash || (item.code && `material-${item.code}` === hash));
   if (!record) return;
   query.value = '';
   subject.value = record.subject;
+  stage.value = '';
   updateResults();
   material.value = record.id;
   updateResults();
-  const entry = document.getElementById(hash);
+  const entry = document.getElementById(`material-${record.id}`);
   entry.scrollIntoView();
 }
 
 for (const value of subjects) subject.add(new Option(value, value));
+for (const value of new Set(modules.map(record => record.stage))) stage.add(new Option(value, value));
+const noteList = document.querySelector('#curriculum-notes');
+for (const note of curriculum.notes) noteList.append(make('dt', note.項目), make('dd', note.說明));
 filters.addEventListener('input', event => {
   if (event.target !== material) material.value = '';
   updateResults();

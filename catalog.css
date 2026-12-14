@@ -10,6 +10,10 @@
 #library button:hover { background:#f0f7e9; }
 #library :is(button,input,select):focus-visible { outline:3px solid #316fc5; outline-offset:3px; }
 #result-count { margin:1rem 0; }
+#selection-notes dl,.inventory { display:grid; grid-template-columns:max-content 1fr; gap:.5rem 1rem; }
+#selection-notes dt,.inventory dt { font-weight:700; }
+#selection-notes dd,.inventory dd { margin:0; }
+#filters:has(#stage) { grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.6fr) minmax(0,1.25fr) auto; }
 #results { display:grid; gap:.65rem; }
 #show-more { margin-top:1rem; }
 .entry { background:white; border:1px solid var(--edge); border-radius:.4rem; padding:.7rem 1rem; }
@@ -28,6 +32,7 @@
 .sheet { padding:1rem; margin-top:1rem; border:1px solid var(--edge); }
 .sheet p { white-space:pre-wrap; overflow-wrap:anywhere; }
 @media(max-width:760px) { #filters { grid-template-columns:repeat(2,minmax(0,1fr)); } #filters div:first-child { grid-column:1/-1; } }
+@media(max-width:760px) { #filters:has(#stage) { grid-template-columns:repeat(2,minmax(0,1fr)); } #filters:has(#stage) div:first-child { grid-column:auto; } }
 body.worksheet-page > :not(#print-sheet) { display:none; }
 #print-sheet .print-actions { margin-bottom:1rem; display:flex; align-items:center; flex-wrap:wrap; gap:1rem; }
 #print-sheet h1 { font-size:clamp(1.45rem,4vw,2rem); letter-spacing:normal; }

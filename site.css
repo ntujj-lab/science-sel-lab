@@ -16,6 +16,10 @@ nav a { padding-block:.25rem; }
 .subject-hero { padding-block:clamp(2.5rem,7vw,5rem); }
 .subject-links { margin-top:1.1rem; }
 nav a[aria-current="page"] { font-weight:750; text-decoration-thickness:.18em; }
+.reading-strip { background:var(--soft); border-bottom:1px solid var(--edge); }
+.reading-order { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .9rem; list-style:none; padding-block:.8rem; padding-inline:0; margin-block:0; font-weight:700; }
+.reading-order li { display:inline-flex; align-items:center; gap:.9rem; }
+.reading-order span { color:var(--green); }
 h1,h2,h3,p { margin:0; }
 h1 { font-size:clamp(2.5rem,6.6vw,5rem); line-height:1.14; letter-spacing:-.045em; }
 h1 span { color:var(--light); }

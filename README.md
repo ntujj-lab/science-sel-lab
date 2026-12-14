@@ -11,6 +11,7 @@
 - `data.js` 是結構化教材資料。首批由交接稿轉錄，包含教師教案、學習單、案例、評量與原始總表。候選的來源編碼保留在 `code`，網站 ID 加上學科和 `PLAN` 前綴。
 - `materials/` 保存原始 Word，GitHub Pages 的 `_config.yml` 排除這個目錄。`word-lessons.js` 保存由 Word 原稿轉出的教師教案與學習單，可執行 `./scripts/import-word-lessons.ps1` 更新。
 - `scripts/import-handoff.mjs` 是首批交接稿轉錄工具。重跑會重新產生 `data.js`，執行前先保留並比對後續人工修訂。一般新增教材直接依欄位格式編修資料即可。
+- `curriculum.js` 由《國小國中自然科SEL課程研發總表》的 220 模組、24 個優先對照和 20 核心策略產生。更新總表後執行 `node scripts/import-curriculum.mjs <總表.xlsx> <bundled node_modules>`，以原盤點編號作為穩定識別碼。有現成教案可在總表的「既有教案編號」欄連到同 ID 的網站教材。
 
 ## 教材與共編
 
