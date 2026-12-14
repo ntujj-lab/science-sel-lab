@@ -89,6 +89,12 @@ function renderGradeSevenProgress() {
   }
 }
 
+function renderCurriculumProgress() {
+  const completed = modules.filter(record => record.worksheet).length;
+  document.querySelector('#curriculum-progress').textContent =
+    `研發總表共 ${modules.length} 個主題，${completed} 個已有本站教案。`;
+}
+
 function renderBlocks(target, blocks) {
   for (const block of blocks) {
     if (block.type !== 'table') {
@@ -319,6 +325,7 @@ for (const value of new Set(modules.map(record => record.stage))) stage.add(new 
 const noteList = document.querySelector('#curriculum-notes');
 for (const note of curriculum.notes) noteList.append(make('dt', note.項目), make('dd', note.說明));
 renderGradeSevenProgress();
+renderCurriculumProgress();
 filters.addEventListener('input', event => {
   if (event.target === stage) {
     subject.value = '';

@@ -12,7 +12,7 @@
 - `materials/` 保存原始 Word，GitHub Pages 的 `_config.yml` 排除這個目錄。`word-lessons.js` 保存由 Word 原稿轉出的教師教案與學習單，可執行 `./scripts/import-word-lessons.ps1` 更新。
 - `scripts/import-handoff.mjs` 是首批交接稿轉錄工具。重跑會重新產生 `data.js`，執行前先保留並比對後續人工修訂。一般新增教材直接依欄位格式編修資料即可。
 - `curriculum.js` 由《國小國中自然科SEL課程研發總表》的 220 模組、24 個優先對照和 20 核心策略產生。更新總表後執行 `node scripts/import-curriculum.mjs <總表.xlsx> <bundled node_modules>`，以原盤點編號作為穩定識別碼。有現成教案可在總表的「既有教案編號」欄連到同 ID 的網站教材。
-- 本站初擬教案與學習單以總表盤點編號收錄。`subject-lesson-drafts.js` 定義登錄函式並保存首批教案，後續資料置於 `grade-seven-biology-*.js` 或 `grade-eight-physics-chemistry-*.js`，並在 `lessons.html` 依序載入。`lessons.html#grade-seven-progress` 從總表與已收錄的本站教案計算進度。
+- 本站初擬教案與學習單以總表盤點編號收錄。`subject-lesson-drafts.js` 定義登錄函式並保存首批教案，後續資料依學階、學科放在 `grade-*.js` 或 `primary-school-*.js`，並在 `lessons.html` 依序載入。教材頁的查找區以總表和本站學習單計算整體進度，七年級區另可展開主題明細。
 - `curriculum-activities.js` 以盤點編號保存建議任務。教師教案原有活動流程與 EAR09 備課分析優先顯示。`ntpc-activity-steps.js` 以手冊課例編號保存流程摘要。
 - `reading.html` 與 `reading-data.js` 是學生閱讀、測驗和 SEL 反思的入口。`insights.html` 是教師參考的出版品、報導與研究索引。
 - `sel-resources-data.js` 保存外部教材的分類、來源、適用階段與授權。外部教材併入 `lessons.html#external-resources`，以 AI × SEL 與其他教材分類。只有確認可公開再散布的原檔才放入 `external-sel/`，並在教材頁保留署名、原始檔案連結與授權說明。
