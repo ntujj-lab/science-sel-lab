@@ -28,6 +28,8 @@ const query = document.querySelector('#query');
 const stage = document.querySelector('#stage');
 const subject = document.querySelector('#subject');
 const material = document.querySelector('#material');
+const subjectField = document.querySelector('#subject-field');
+const materialField = document.querySelector('#material-field');
 const results = document.querySelector('#results');
 const more = document.querySelector('#show-more');
 const printSheet = document.querySelector('#print-sheet');
@@ -122,6 +124,16 @@ function appendPage() {
   document.querySelector('#result-count').textContent = matches.length ? `共 ${matches.length} 筆，已顯示 ${offset} 筆。` : '找不到符合條件的教材。';
 }
 
+function updateSubjects() {
+  const previous = subject.value;
+  const available = stage.value ? [...new Set(modules.filter(record => record.stage === stage.value).map(record => record.subject))] : [];
+  subject.replaceChildren(new Option('選擇學科', ''));
+  for (const name of available) subject.add(new Option(name, name));
+  if (available.includes(previous)) subject.value = previous;
+  subject.disabled = !available.length;
+  subjectField.hidden = subject.disabled;
+}
+
 function updateResults() {
   const words = query.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
   const available = searchable.filter(({ record, text }) => (!subject.value || record.subject === subject.value)
@@ -129,7 +141,7 @@ function updateResults() {
     && words.every(word => text.includes(word))).map(({ record }) => record);
   const previous = material.value;
   material.replaceChildren(new Option('選擇教材', ''));
-  if (subject.value || stage.value || words.length) {
+  if (subject.value) {
     const primary = make('optgroup');
     const extra = make('optgroup');
     primary.label = '研發總表與核心策略';
@@ -140,6 +152,7 @@ function updateResults() {
     for (const group of [primary, extra]) if (group.children.length) material.append(group);
   }
   material.disabled = material.options.length === 1;
+  materialField.hidden = material.disabled;
   if (available.some(record => record.id === previous)) material.value = previous;
   results.replaceChildren();
   offset = 0;
@@ -154,8 +167,8 @@ function updateResults() {
     appendPage();
   } else {
     more.hidden = true;
-    document.querySelector('#result-count').textContent = (subject.value || stage.value)
-      ? (available.length ? '請從教材選單開啟一份教材。' : '這個學習階段與學科沒有相符教材。') : '';
+    document.querySelector('#result-count').textContent = subject.value ? '請從教材選單開啟一份教材。'
+      : stage.value ? '請選擇這個學習階段的學科。' : '';
   }
 }
 
@@ -164,26 +177,38 @@ function openLinkedEntry() {
   if (!hash.startsWith('material-')) return;
   const record = records.find(item => `material-${item.id}` === hash || (item.code && `material-${item.code}` === hash));
   if (!record) return;
-  query.value = '';
-  subject.value = record.subject;
-  stage.value = '';
-  updateResults();
-  material.value = record.id;
-  updateResults();
+  stage.value = record.stage || '';
+  updateSubjects();
+  if (record.stage) {
+    query.value = '';
+    subject.value = record.subject;
+    updateResults();
+    material.value = record.id;
+    updateResults();
+  } else {
+    query.value = record.id;
+    updateResults();
+  }
   const entry = document.getElementById(`material-${record.id}`);
-  entry.scrollIntoView();
+  if (entry) {
+    entry.open = true;
+    entry.scrollIntoView();
+  }
 }
 
-for (const value of subjects) subject.add(new Option(value, value));
 for (const value of new Set(modules.map(record => record.stage))) stage.add(new Option(value, value));
 const noteList = document.querySelector('#curriculum-notes');
 for (const note of curriculum.notes) noteList.append(make('dt', note.項目), make('dd', note.說明));
 filters.addEventListener('input', event => {
+  if (event.target === stage) {
+    subject.value = '';
+    updateSubjects();
+  }
   if (event.target !== material) material.value = '';
   updateResults();
 });
 filters.addEventListener('submit', event => { event.preventDefault(); updateResults(); });
-filters.addEventListener('reset', () => setTimeout(updateResults, 0));
+filters.addEventListener('reset', () => setTimeout(() => { updateSubjects(); updateResults(); }, 0));
 more.addEventListener('click', appendPage);
 window.addEventListener('hashchange', openLinkedEntry);
 const worksheetId = new URLSearchParams(location.search).get('worksheet');
@@ -202,7 +227,10 @@ if (printable) {
   printSheet.hidden = false;
 } else {
   const initialSubject = new URLSearchParams(location.search).get('subject');
-  if (subjects.includes(initialSubject)) subject.value = initialSubject;
+  const matchingStages = [...new Set(modules.filter(record => record.subject === initialSubject).map(record => record.stage))];
+  if (matchingStages.length === 1) stage.value = matchingStages[0];
+  updateSubjects();
+  if (matchingStages.length === 1) subject.value = initialSubject;
   updateResults();
   openLinkedEntry();
 }

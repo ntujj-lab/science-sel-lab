@@ -6,11 +6,11 @@
   <meta name="description" content="查詢生物、理化與地球科學的 SEL 教材，線上閱讀教案、評量與學生學習單。">
   <title>學科SEL教材｜自然科課程研發室</title>
   <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="catalog.css?v=curriculum-map">
+  <link rel="stylesheet" href="catalog.css?v=stage-menu">
   <script defer src="data.js"></script>
   <script defer src="word-lessons.js"></script>
   <script defer src="curriculum.js"></script>
-  <script defer src="catalog.js?v=curriculum-map"></script>
+  <script defer src="catalog.js?v=stage-menu"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳至主要內容</a>
@@ -21,14 +21,14 @@
   <main id="main">
     <div class="hero"><div class="wrap subject-hero">
       <h1>學科<span>SEL</span>教材</h1>
-      <p class="intro">從國小生活與自然，到國中生物、理化、物理與地球科學。可依學習階段和學科選擇教材，也可輸入單元、盤點編號或關鍵字。</p>
+      <p class="intro">先選學習階段，再選該階段的學科與教材。也可直接輸入單元名稱、盤點編號或關鍵字查詢。</p>
     </div></div>
     <section class="wrap" id="library">
       <h2>查找教材</h2>
       <form id="filters" role="search" aria-label="查找學科SEL教材">
-        <div><label for="stage">學習階段</label><select id="stage"><option value="">全部階段</option></select></div>
-        <div><label for="subject">學科</label><select id="subject"><option value="">選擇學科</option></select></div>
-        <div><label for="material">教材</label><select id="material" disabled><option value="">選擇教材</option></select></div>
+        <div><label for="stage">學習階段</label><select id="stage"><option value="">選擇學習階段</option></select></div>
+        <div id="subject-field" hidden><label for="subject">學科</label><select id="subject" disabled><option value="">選擇學科</option></select></div>
+        <div id="material-field" hidden><label for="material">教材</label><select id="material" disabled><option value="">選擇教材</option></select></div>
         <div><label for="query">關鍵字</label><input id="query" type="search" placeholder="例如 BIO-C02 或注意力"></div>
         <button type="reset">清除</button>
       </form>
