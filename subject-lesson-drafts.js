@@ -90,17 +90,18 @@ window.SEL_SUBJECT_LESSON_DRAFTS = {
 };
 
 // 將同系列章節的課程資料轉為教材頁與列印版共用的區塊。
-function addSubjectLessonDrafts(publishedDate, lessons) {
+function addSubjectLessonDrafts(publishedDate, lessons, minutes = [8, 12, 15, 10]) {
+  const duration = `${minutes.reduce((total, step) => total + step, 0)} 分鐘`;
   for (const [id, lesson] of Object.entries(lessons)) {
     const paragraph = text => ({type:'paragraph', text});
     const heading = text => ({type:'heading', text});
     window.SEL_SUBJECT_LESSON_DRAFTS[id] = {
-      duration: '45 分鐘', publishedDate, casel: lesson.casel,
+      duration, publishedDate, casel: lesson.casel,
       blocks: [
         heading('課程情境'), paragraph(lesson.context),
         heading('學科素養目標'), paragraph(lesson.science),
         heading('SEL 目標與融入方式'), paragraph(lesson.sel),
-        {type:'table', headers:['時間','教學活動'], rows:lesson.steps.map((step, i) => [['8 分鐘','12 分鐘','15 分鐘','10 分鐘'][i], step])},
+        {type:'table', headers:['時間','教學活動'], rows:lesson.steps.map((step, i) => [`${minutes[i]} 分鐘`, step])},
         heading('評量與教師參考'), paragraph(lesson.evidence)
       ],
       worksheet: [
