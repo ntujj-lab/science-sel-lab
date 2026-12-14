@@ -3,4 +3,10 @@
 .insights .source-type { font-size:.9rem; color:var(--green); font-weight:700; }
 .insights .card p + p { margin-top:0; }
 .insights .card a { color:var(--green); }
+.weekly-edition { padding-block:1.25rem; border-bottom:1px solid var(--edge); }
+.weekly-edition > h3 { color:var(--green); }
+.weekly-edition .card h4 { font-size:1.1rem; margin:0; }
+.weekly-edition .card h5 { font-size:1rem; margin:0; }
+.weekly-edition .card ul { margin-top:0; padding-inline-start:1.3rem; }
+.weekly-edition :is(h3,article)[id] { scroll-margin-top:1rem; }
 
