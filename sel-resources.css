@@ -1,9 +1,10 @@
-.resource-library { padding-block: 2rem 4rem; }
+.resource-library { padding-block: 2rem 4rem; border-top: 1px solid var(--edge); scroll-margin-top: 1rem; }
+.resource-library h2 { margin-bottom: .85rem; }
 .resource-controls {
   align-items: end;
   display: grid;
   gap: .75rem;
-  grid-template-columns: minmax(12rem, 2fr) repeat(4, minmax(7rem, 1fr)) auto;
+  grid-template-columns: minmax(8rem, 1fr) minmax(12rem, 2fr) repeat(3, minmax(7rem, 1fr)) auto;
 }
 .resource-controls label { display: grid; gap: .25rem; font-weight: 650; }
 .resource-controls input, .resource-controls select, .resource-controls button {

@@ -316,7 +316,7 @@ if (printable) {
   actions.append(print, link('返回教師教案', `${currentPage}#material-${printable.id}`));
   printSheet.append(actions, make('h1', `${printable.id} · ${printable.title}`));
   renderBlocks(printSheet, printable.worksheet);
-  document.title = `${printable.id} 學生學習單｜自然科課程研發室`;
+  document.title = `${printable.id} 學生學習單｜自然科課程SEL融入實驗室`;
   document.body.classList.add('worksheet-page');
   printSheet.hidden = false;
 } else {
