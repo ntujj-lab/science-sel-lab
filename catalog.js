@@ -84,6 +84,23 @@ function renderBlocks(target, blocks) {
   }
 }
 
+function renderAnalysis(item, analysis) {
+  item.append(make('h3', '課例對照與備課分析'));
+  item.append(make('p', analysis.comparison), make('p', analysis.strategy), make('p', analysis.track));
+  const competencies = make('dl', null, 'inventory');
+  for (const [name, evidence] of analysis.competencies) competencies.append(make('dt', name), make('dd', evidence));
+  item.append(competencies, make('h3', '建議活動流程（30 分鐘）'));
+  const steps = make('ol');
+  for (const [title, description] of analysis.steps) {
+    const step = make('li');
+    const summary = make('strong', title);
+    step.append(summary, '　', description);
+    steps.append(step);
+  }
+  item.append(steps, make('h3', '學習證據與評量'), make('p', analysis.assessment));
+  item.append(link('教育部 115 年度學校地震避難掩護演練實施計畫（轉知）', analysis.guidance));
+}
+
 function renderEntry(record) {
   const item = make('details', null, 'entry');
   item.id = `material-${record.id}`;
@@ -109,7 +126,7 @@ function renderEntry(record) {
       ['總表研發狀態', row.研發狀態], ['融入軌道', row.融入軌道], ['課綱代碼', row['課綱代碼（待核）'] || '待核對']
     ]) inventory.append(make('dt', label), make('dd', value));
     item.append(inventory);
-    if (!record.blocks.length) item.append(make('p', record.cases?.length ? '可先參考下列外部課例。本項的教案與學習單待補。' : '本項為候選模組，教案與學習單待補。'));
+    if (!record.blocks.length && !window.SEL_LESSON_ANALYSIS?.[record.id]) item.append(make('p', record.cases?.length ? '可先參考下列外部課例。本項的教案與學習單待補。' : '本項為候選模組，教案與學習單待補。'));
   }
   if (record.cases?.length) {
     item.append(make('h3', '新北市 AI × SEL 參考課例'));
@@ -121,6 +138,8 @@ function renderEntry(record) {
     }
     item.append(list);
   }
+  const analysis = window.SEL_LESSON_ANALYSIS?.[record.id];
+  if (analysis) renderAnalysis(item, analysis);
   if (record.worksheet) item.append(make('h3', '教師教案'));
   renderBlocks(item, record.blocks);
   if (record.worksheet) {
