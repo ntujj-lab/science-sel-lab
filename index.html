@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="自然科教師的 SEL 備課入口，從班級經營、探究活動與學科內容設計學生可以練習的社會情緒技能。">
+  <title>讓 SEL 自然發生｜自然科課程研發室</title>
+  <style>
+    :root { color-scheme:light; --ink:#142e29; --paper:#f7faf6; --soft:#e7efe8; --edge:#bfcfc3; --green:#275947; --light:#daf5ad; }
+    * { box-sizing:border-box; }
+    html { scroll-padding-top:1rem; }
+    body { margin:0; font:1rem/1.75 system-ui,"Microsoft JhengHei",sans-serif; background:var(--paper); color:var(--ink); }
+    a { color:inherit; text-underline-offset:.23em; }
+    a:focus-visible, summary:focus-visible { outline:3px solid #316fc5; outline-offset:4px; }
+    .wrap { width:min(1120px,calc(100% - 2.5rem)); margin-inline:auto; }
+    .skip { position:absolute; left:1rem; top:-8rem; padding:.6rem; background:white; z-index:2; }
+    .skip:focus { top:1rem; }
+    .top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.45rem 1.5rem; padding-block:1rem; }
+    .brand { font-weight:750; text-decoration:none; }
+    nav { display:flex; gap:.25rem 1.3rem; flex-wrap:wrap; font-size:.95rem; }
+    nav a { padding-block:.25rem; }
+    .hero { background:#163c32; color:#f5fbee; }
+    .hero-grid { padding-block:clamp(3rem,8vw,7rem); display:grid; grid-template-columns:1.35fr 1fr; gap:clamp(2rem,6vw,5rem); align-items:center; }
+    h1,h2,h3,p { margin:0; }
+    h1 { font-size:clamp(2.5rem,6.6vw,5rem); line-height:1.14; letter-spacing:-.045em; }
+    h1 span { color:var(--light); }
+    .intro { margin-block:1.3rem 1.6rem; max-width:31rem; font-size:1.1rem; }
+    .button { display:inline-block; padding:.65rem 1.1rem; background:var(--light); color:var(--ink); border-radius:.3rem; text-decoration:none; font-weight:700; }
+    .button:hover { background:#ecffd1; }
+    .example { padding:1.5rem; border:1px solid #729889; background:#224d40; border-radius:.5rem; }
+    .example h2 { font-size:1.35rem; }
+    .example p { margin-top:.6rem; }
+    .example dl { margin:1rem 0 0; }
+    .example div { display:grid; grid-template-columns:auto 1fr; gap:1rem; padding:.65rem 0; border-top:1px solid #729889; }
+    .example dt { color:var(--light); font-weight:650; }
+    dd { margin:0; }
+    section.wrap { padding-block:clamp(2.5rem,6vw,4.5rem); }
+    section h2 { font-size:clamp(1.6rem,4vw,2.4rem); line-height:1.3; }
+    .lead { margin:.75rem 0 1.5rem; max-width:56rem; }
+    .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+    .card { padding:1.35rem; border:1px solid var(--edge); border-top:4px solid var(--green); border-radius:.4rem; background:white; }
+    .card h3 { font-size:1.24rem; }
+    .card p + p { margin-top:.85rem; }
+    .note { margin-top:1.25rem; background:var(--soft); border-left:4px solid var(--green); padding:1rem 1.2rem; }
+    .lesson-band { background:var(--soft); }
+    .lesson { display:grid; grid-template-columns:1fr 1.65fr; gap:1.6rem 3rem; }
+    .lesson header p { margin-top:.75rem; }
+    .lesson ol { margin:0; padding-left:1.5rem; }
+    .lesson li + li { margin-top:.7rem; }
+    .lesson li::marker { font-weight:750; }
+    .lesson .note { grid-column:1/-1; margin:0; background:white; }
+    details { border-block-end:1px solid var(--edge); padding:.8rem 0; }
+    summary { cursor:pointer; font-weight:700; }
+    details p { margin:.5rem 0 .25rem 1rem; max-width:55rem; }
+    .sources { padding-left:1.4rem; }
+    .sources li + li { margin-top:.55rem; }
+    footer { padding-block:1.3rem; background:#163c32; color:#f5fbee; }
+    @media (max-width:760px) { .hero-grid,.cards,.lesson { grid-template-columns:1fr; } .hero-grid { gap:1.65rem; } }
+    @media print { .hero,footer,.example { color:var(--ink); background:white; } h1 span,.example dt { color:var(--green); } }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="wrap top">
+    <a class="brand" href="#top">自然科課程研發室</a>
+    <nav aria-label="主要導覽">
+      <a href="#approaches">融入方式</a><a href="#lesson">自然科課例</a><a href="#planning">備課檢核</a><a href="#sources">參考依據</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>讓 <span>SEL</span><br>自然發生</h1>
+          <p class="intro">把社會情緒學習（SEL）帶進自然課。從實驗分工、證據討論到環境議題，讓學生在探究的同時，練習傾聽、調整策略與共同決策。</p>
+          <a class="button" href="#approaches">查看三個備課入口</a>
+        </div>
+        <aside class="example" aria-labelledby="example-title">
+          <h2 id="example-title">從一個自然科問題出發</h2>
+          <p>校園哪個等候區最需要增加遮蔭？</p>
+          <dl>
+            <div><dt>科學</dt><dd>比較日照與遮蔭處的地表溫度</dd></div>
+            <div><dt>SEL</dt><dd>聽取不同使用者的需求</dd></div>
+            <div><dt>成果</dt><dd>用實測資料與使用需求支持提案</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+    <section class="wrap" id="approaches">
+      <h2>SEL 怎麼融入自然課？</h2>
+      <p class="lead">本站從環境、學習過程與學科內容整理三個備課入口。同一堂課可以同時採用。</p>
+      <div class="cards">
+        <article class="card">
+          <h3>班級經營</h3>
+          <p>用共訂規範和穩定的課堂常規，營造安全、可求助、可以修正想法的學習環境。</p>
+          <p><strong>自然課做法</strong>　每組共訂討論規範。遇到不同的測量結果，先讓各組說完方法，再提出一個關於測量條件的問題。</p>
+        </article>
+        <article class="card">
+          <h3>課程相關活動</h3>
+          <p>在實驗、觀察和資料討論等過程中，安排一項明確的 SEL 技能練習。</p>
+          <p><strong>自然課做法</strong>　資料不一致時，請學生先重述同伴的解釋並請對方確認，再一起決定要重測哪一項。</p>
+        </article>
+        <article class="card">
+          <h3>課程內容融入</h3>
+          <p>把自然科概念與 SEL 目標一起寫進任務。學生須理解學科內容，也須運用社會情緒技能來完成任務。</p>
+          <p><strong>自然課做法</strong>　分析地表溫度資料，兼顧不同使用者的需求與通行限制，提出遮蔭建議並說明取捨。</p>
+        </article>
+      </div>
+      <p class="note"><strong>把技能明確教出來。</strong> CASEL 將支持性的班級氣氛、明確的 SEL 教學及融入學科教學列為三個課堂要素。上面的三個入口是本站的備課整理。課程相關活動與內容融入都可發生在學科教學中，也都可以加入技能示範、練習與回饋。</p>
+    </section>
+    <div class="lesson-band">
+      <section class="wrap lesson" id="lesson">
+        <header>
+          <h2>課例｜校園哪裡需要遮蔭？</h2>
+          <p>以國中自然科為示例。科學目標是比較日照條件不同時的地表溫度，SEL 目標是準確重述不同使用者的需求，再做出有理由的共同決定。</p>
+        </header>
+        <ol>
+          <li><strong>先建立規範。</strong> 共訂發言順序和提問句型，輪換測量、紀錄與報告角色。</li>
+          <li><strong>蒐集和討論資料。</strong> 在同一時段比較材質相同的日照與遮蔭地面，使用同一儀器與測法重複測量。若讀數不一致，先重述同伴的說法，再討論是否需要重測。</li>
+          <li><strong>提出遮蔭方案。</strong> 比較候選地點，考量等候者的熱舒適與不同使用者的通行需求。小組用測量結果支持建議，並說明一項取捨。</li>
+        </ol>
+        <p class="note"><strong>觀察學習證據。</strong> 查閱資料表與提案，確認學生能描述溫度差異及測量限制，並能重述至少一項不同的使用需求，說明它如何影響小組決定。</p>
+      </section>
+    </div>
+    <section class="wrap" id="planning">
+      <h2>備課檢核</h2>
+      <details><summary>學生要學會什麼自然科概念？</summary><p>先寫下科學目標，以及學生要用來支持解釋的觀察、數據或模型。</p></details>
+      <details><summary>哪個探究環節需要用到一項 SEL 技能？</summary><p>挑出一個真實的互動時刻，例如組員對讀數有不同解釋。寫下學生在那個時刻可以說什麼或做什麼。</p></details>
+      <details><summary>我會怎麼示範、讓學生練習並提供回饋？</summary><p>示範一句重述用語，例如「你的意思是兩次測量的時間不一樣，我有理解對嗎？」安排配對練習，再在小組討論中針對是否準確重述提供回饋。</p></details>
+      <details><summary>我要收集什麼學習證據？</summary><p>自然科可看資料表、解釋或模型。SEL 可看學生如何重述同伴的觀點、提出澄清問題，或者說明共同決定的理由。</p></details>
+    </section>
+    <section class="wrap" id="sources">
+      <h2>參考依據</h2>
+      <ul class="sources">
+        <li><a href="https://casel.org/systemic-implementation/sel-in-the-classroom/">CASEL｜SEL in the Classroom</a>　說明 SEL 課堂的三個要素。</li>
+        <li><a href="https://casel.org/fundamentals-of-sel/what-is-the-casel-framework/">CASEL｜What Is the CASEL Framework?</a>　舉出明確教學、合作或專題等教學實踐，以及融入自然科等學科課程。</li>
+        <li><a href="https://www.tgsh.ttct.edu.tw/ischool/public/resource_view/open.php?file=432bc65acf45c546180f33e23ef1000c.pdf#page=31">教育部｜社會情緒學習中長程計畫第一期五年計畫</a>　說明領域教學、班級經營及學校活動的實踐脈絡。</li>
+      </ul>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="#top">回到頁首</a></div></footer>
+</body>
+</html>
