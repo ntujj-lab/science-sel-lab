@@ -6,9 +6,9 @@
   <meta name="description" content="依自然主題閱讀短文、完成閱讀測驗，並練習社會情緒能力。">
   <title>學科SEL融入閱讀教材｜自然科課程研發室</title>
   <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="reading.css">
-  <script defer src="reading-data.js"></script>
-  <script defer src="reading.js"></script>
+  <link rel="stylesheet" href="reading.css?v=filters">
+  <script defer src="reading-data.js?v=filters"></script>
+  <script defer src="reading.js?v=filters"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳至主要內容</a>
@@ -22,8 +22,14 @@
       <p class="intro">讀一則自然課情境，用文中證據回答問題，再想想遇到相似情況時可以怎麼做。</p>
     </div></div>
     <section class="wrap" aria-labelledby="reading-list-title">
-      <h2 id="reading-list-title">依主題選讀</h2>
-      <nav id="reading-topics" aria-label="自然閱讀主題"></nav>
+      <h2 id="reading-list-title">查找閱讀教材</h2>
+      <div class="reading-filters">
+        <label>年級<select id="reading-grade"></select></label>
+        <label hidden>科目<select id="reading-subject"></select></label>
+        <label hidden>主題<select id="reading-topic"></select></label>
+      </div>
+      <p id="reading-count" role="status"></p>
+      <ul id="reading-titles" aria-label="閱讀教材"></ul>
       <noscript><p>請開啟 JavaScript 以閱讀短文及作答。</p></noscript>
       <div id="reading-content"></div>
     </section>

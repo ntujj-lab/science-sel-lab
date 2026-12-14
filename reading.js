@@ -1,7 +1,11 @@
 'use strict';
 
 const readings = window.SEL_READINGS;
-const topics = document.querySelector('#reading-topics');
+const grade = document.querySelector('#reading-grade');
+const subject = document.querySelector('#reading-subject');
+const topic = document.querySelector('#reading-topic');
+const titles = document.querySelector('#reading-titles');
+const count = document.querySelector('#reading-count');
 const content = document.querySelector('#reading-content');
 
 function node(tag, value = '', className = '') {
@@ -17,16 +21,33 @@ function anchor(label, href) {
   return link;
 }
 
-for (const topic of new Set(readings.map(reading => reading.topic))) {
-  const card = node('section', '', 'card');
-  const list = node('ul');
-  for (const reading of readings.filter(item => item.topic === topic)) {
+const gradeNames = ['', '國小一年級', '國小二年級', '國小三年級', '國小四年級', '國小五年級', '國小六年級', '國中七年級', '國中八年級', '國中九年級'];
+const availableGrades = [...new Set(readings.flatMap(item => item.grades))].sort((a, b) => a - b);
+
+function setOptions(select, placeholder, options, selected) {
+  select.replaceChildren(new Option(placeholder, ''));
+  for (const [value, label] of options) select.add(new Option(label, value));
+  if (options.some(([value]) => String(value) === String(selected))) select.value = selected;
+}
+
+function renderFilters(selection = {}) {
+  setOptions(grade, '請選年級', availableGrades.map(value => [value, gradeNames[value]]), selection.grade);
+  const gradeMatches = readings.filter(item => item.grades.includes(Number(grade.value)));
+  const subjects = [...new Set(gradeMatches.map(item => item.subject))];
+  setOptions(subject, '請選科目', subjects.map(value => [value, value]), selection.subject);
+  subject.parentElement.hidden = !grade.value;
+  const subjectMatches = gradeMatches.filter(item => item.subject === subject.value);
+  const topics = [...new Set(subjectMatches.map(item => item.topic))];
+  setOptions(topic, '請選主題', topics.map(value => [value, value]), selection.topic);
+  topic.parentElement.hidden = !subject.value;
+  const matches = subjectMatches.filter(item => item.topic === topic.value);
+  count.textContent = topic.value ? `共 ${matches.length} 篇閱讀教材` : '';
+  titles.replaceChildren();
+  for (const reading of matches) {
     const item = node('li');
     item.append(anchor(reading.title, `#reading-${reading.id}`));
-    list.append(item);
+    titles.append(item);
   }
-  card.append(node('h3', topic), list);
-  topics.append(card);
 }
 
 function quiz(reading) {
@@ -84,7 +105,11 @@ function quiz(reading) {
 
 function openReading() {
   const reading = readings.find(item => `#reading-${item.id}` === location.hash);
-  for (const link of topics.querySelectorAll('a')) {
+  if (reading) {
+    const selectedGrade = Number(grade.value);
+    renderFilters({grade: reading.grades.includes(selectedGrade) ? selectedGrade : reading.grades[0], subject: reading.subject, topic: reading.topic});
+  }
+  for (const link of titles.querySelectorAll('a')) {
     if (reading && link.hash === location.hash) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
@@ -109,6 +134,16 @@ function openReading() {
   article.scrollIntoView();
 }
 
+function changeFilters(selection) {
+  if (location.hash.startsWith('#reading-')) history.replaceState(null, '', location.pathname + location.search);
+  content.replaceChildren();
+  renderFilters(selection);
+}
+
+grade.addEventListener('change', () => changeFilters({grade: grade.value}));
+subject.addEventListener('change', () => changeFilters({grade: grade.value, subject: subject.value}));
+topic.addEventListener('change', () => changeFilters({grade: grade.value, subject: subject.value, topic: topic.value}));
 window.addEventListener('hashchange', openReading);
+renderFilters();
 openReading();
 
