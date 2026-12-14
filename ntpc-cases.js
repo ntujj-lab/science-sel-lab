@@ -26,6 +26,12 @@ for (const [index, unit] of window.NTPC_SEL.units.entries()) {
       if (value) fields.append(element('dt', label), element('dd', value));
     }
     article.append(fields);
+    const steps = window.NTPC_ACTIVITY_STEPS?.[id];
+    if (steps?.length) {
+      const list = element('ol');
+      for (const step of steps) list.append(element('li', step));
+      article.append(element('h4', '課例活動流程摘要'), list);
+    }
     const related = Object.entries(window.NTPC_SEL.connections).filter(([, ids]) => ids.includes(id)).map(([code]) => code);
     if (related.length) {
       const links = element('p', '本站對照模組　');
@@ -57,3 +63,4 @@ picker.addEventListener('change', () => {
 });
 window.addEventListener('hashchange', showTarget);
 showTarget();
+
