@@ -5,23 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="依 CASEL 的課堂 SEL 三要素備課：支持性的班級氣氛、明確的 SEL 教學，以及將 SEL 融入學科教學。">
   <title>讓 SEL自然發生</title>
-  <link rel="stylesheet" href="site.css?v=page-design">
+  <link rel="stylesheet" href="site.css?v=unified-navigation">
   <script src="weekly-insights-data.js" defer></script>
   <script src="weekly-insights.js" defer></script>
+  <script src="daily-feature.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳至主要內容</a>
   <header class="wrap top">
     <a class="brand" href="#top">自然科課程SEL融入實驗室</a>
-    <nav aria-label="主要導覽">
-      <a href="#daily-feature">每日精選</a><a href="lessons.html">學科SEL教材</a><a href="reading.html">學科SEL融入閱讀教材</a><a href="insights.html">學科SEL融入新知</a>
+    <nav class="site-nav" aria-label="主要導覽">
+      <a href="./" data-nav="home" aria-current="page">首頁</a>
+      <a href="./#daily-feature" data-nav="daily" aria-haspopup="dialog" aria-controls="daily-feature">每日精選</a>
+      <a href="lessons.html" data-nav="lessons">學科SEL教材</a>
+      <a href="reading.html" data-nav="reading">學科SEL融入閱讀教材</a>
+      <a href="insights.html" data-nav="insights">學科SEL融入新知</a>
+      <a href="ntpc-cases.html" data-nav="handbook">新北市 AI × SEL 課例</a>
     </nav>
   </header>
   <main id="main">
-    <section class="wrap daily-feature" id="daily-feature" aria-labelledby="daily-feature-title">
+    <dialog class="daily-feature" id="daily-feature" aria-labelledby="daily-feature-title">
       <div class="daily-feature-header">
-        <h2 id="daily-feature-title">每日精選</h2>
-        <p><time datetime="2026-12-14">2026 年 12 月 14 日</time> · 國中八年級 · 理化</p>
+        <div>
+          <h2 id="daily-feature-title">每日精選</h2>
+          <p><time datetime="2026-12-14">2026 年 12 月 14 日</time> · 國中八年級 · 理化</p>
+        </div>
+        <form method="dialog"><button type="submit" autofocus>關閉</button></form>
       </div>
       <article aria-labelledby="daily-2026-12-14">
         <h3 id="daily-2026-12-14">熱的傳播｜有杯蓋就一定比較保溫嗎？</h3>
@@ -43,7 +52,7 @@
           <a href="lessons.html#material-PC19">單元來源｜研發總表 PC19 熱的傳播</a>
         </details>
       </article>
-    </section>
+    </dialog>
     <div class="hero">
       <div class="wrap hero-grid">
         <div>
