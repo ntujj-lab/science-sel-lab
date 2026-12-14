@@ -232,7 +232,9 @@ function updateResults() {
     extra.label = '歷次補充盤點';
     for (const record of available) {
       const label = statusLabel(record);
-      (record.supplemental ? extra : primary).append(new Option(`${record.code || record.id}　${record.title}${record.priority ? '（優先）' : ''}${label.startsWith('案例') ? `　${label}` : `（${label}）`}`, record.id));
+      const suffix = label.startsWith('案例') ? `　${label}`
+        : label === '候選' && !record.worksheet && !record.related ? '（0）' : `（${label}）`;
+      (record.supplemental ? extra : primary).append(new Option(`${record.code || record.id}　${record.title}${record.priority ? '（優先）' : ''}${suffix}`, record.id));
     }
     for (const group of [primary, extra]) if (group.children.length) material.append(group);
   }
