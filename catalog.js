@@ -74,8 +74,12 @@ function renderGradeSevenProgress() {
   const next = gradeSeven.find(record => !record.worksheet);
   document.querySelector('#grade-seven-count').textContent =
     `共 ${gradeSeven.length} 個主題，${completed.length} 個已有本站教案，${gradeSeven.length - completed.length} 個待開發。`;
-  if (next) document.querySelector('#grade-seven-next').append('下一個待開發主題　',
-    link(`${next.code} ${next.unit}`, `#material-${next.id}`));
+  const nextTopic = document.querySelector('#grade-seven-next');
+  if (next) {
+    nextTopic.append('下一個待開發主題　', link(`${next.code} ${next.unit}`, `#material-${next.id}`));
+  } else {
+    nextTopic.textContent = '七年級生物主題已全數收錄本站教案。';
+  }
   const list = document.querySelector('#grade-seven-topics');
   for (const record of gradeSeven) {
     const item = make('li');
