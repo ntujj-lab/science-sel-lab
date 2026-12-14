@@ -37,8 +37,9 @@ function renderFilters(selection = {}) {
   setOptions(subject, '請選科目', subjects.map(value => [value, value]), selection.subject);
   subject.parentElement.hidden = !grade.value;
   const subjectMatches = gradeMatches.filter(item => item.subject === subject.value);
-  const topics = [...new Set(subjectMatches.map(item => item.topic))];
-  setOptions(topic, '請選主題', topics.map(value => [value, value]), selection.topic);
+  const topicCounts = new Map();
+  for (const item of subjectMatches) topicCounts.set(item.topic, (topicCounts.get(item.topic) || 0) + 1);
+  setOptions(topic, '請選主題', [...topicCounts].map(([name, total]) => [name, `${name}（${total}）`]), selection.topic);
   topic.parentElement.hidden = !subject.value;
   const matches = subjectMatches.filter(item => item.topic === topic.value);
   count.textContent = topic.value ? `共 ${matches.length} 篇閱讀教材` : '';
@@ -53,21 +54,23 @@ function renderFilters(selection = {}) {
 function quiz(reading) {
   const form = node('form', '', 'reading-test');
   form.setAttribute('aria-label', '閱讀測驗');
-  const feedback = [];
+  const questions = [];
   reading.questions.forEach(([prompt, options], index) => {
     const fieldset = node('fieldset');
     fieldset.append(node('legend', `${index + 1}. ${prompt}`));
-    for (const [choice, text] of options.entries()) {
-      const label = node('label');
+    const labels = options.map((text, choice) => {
+      const label = node('label', '', 'reading-choice');
       const input = node('input');
       input.type = 'radio';
       input.name = `q${index}`;
       input.value = String(choice);
-      label.append(input, node('span', text));
+      const choiceText = reading.table ? `(${'ABCD'[choice]}) ${text}` : text;
+      label.append(input, node('span', choiceText));
       fieldset.append(label);
-    }
+      return label;
+    });
     const result = node('p', '', 'reading-feedback');
-    feedback.push(result);
+    questions.push({labels, result});
     fieldset.append(result);
     form.append(fieldset);
   });
@@ -78,10 +81,15 @@ function quiz(reading) {
   const score = node('p', '', 'reading-score');
   score.setAttribute('role', 'status');
   form.append(answer, reset, score);
-  form.addEventListener('reset', () => {
+  function clearFeedback() {
     score.textContent = '';
-    feedback.forEach(element => { element.textContent = ''; });
-  });
+    questions.forEach(({labels, result}) => {
+      result.textContent = '';
+      labels.forEach(label => delete label.dataset.result);
+    });
+  }
+  form.addEventListener('reset', clearFeedback);
+  form.addEventListener('change', clearFeedback);
   form.addEventListener('submit', event => {
     event.preventDefault();
     const values = new FormData(form);
@@ -94,27 +102,58 @@ function quiz(reading) {
     }
     let correct = 0;
     reading.questions.forEach(([, options, key, explanation], index) => {
-      const right = Number(answers[index]) === key;
+      const selected = Number(answers[index]);
+      const right = selected === key;
       if (right) correct++;
-      feedback[index].textContent = `${right ? '答對了。' : `參考答案是「${options[key]}」。`} ${explanation}`;
+      const {labels, result} = questions[index];
+      labels.forEach(label => delete label.dataset.result);
+      labels[key].dataset.result = 'correct';
+      if (!right) labels[selected].dataset.result = 'incorrect';
+      const answerText = reading.table ? `(${'ABCD'[key]}) ${options[key]}` : options[key];
+      result.replaceChildren(node('strong', right ? '答對了' : '答錯了', right ? 'result-correct' : 'result-incorrect'),
+        document.createTextNode(' 正確答案 '), node('mark', answerText), document.createTextNode(`。解析：${explanation}`));
     });
     score.textContent = `答對 ${correct} 題，共 ${answers.length} 題。各題下方有解析。`;
   });
   return form;
 }
 
+function evidenceTable({caption, headers, rows}) {
+  const frame = node('div', '', 'reading-table-frame');
+  const table = node('table');
+  const headings = node('tr');
+  const head = node('thead');
+  const body = node('tbody');
+  for (const title of headers) {
+    const heading = node('th', title);
+    heading.scope = 'col';
+    headings.append(heading);
+  }
+  head.append(headings);
+  for (const cells of rows) {
+    const row = node('tr');
+    row.append(...cells.map(cell => node('td', cell)));
+    body.append(row);
+  }
+  table.append(node('caption', caption), head, body);
+  frame.append(table);
+  return frame;
+}
+
 function openReading() {
-  const reading = readings.find(item => `#reading-${item.id}` === location.hash);
-  if (reading) {
+  const entry = readings.find(item => `#reading-${item.id}` === location.hash);
+  if (entry) {
     const selectedGrade = Number(grade.value);
-    renderFilters({grade: reading.grades.includes(selectedGrade) ? selectedGrade : reading.grades[0], subject: reading.subject, topic: reading.topic});
+    renderFilters({grade: entry.grades.includes(selectedGrade) ? selectedGrade : entry.grades[0], subject: entry.subject, topic: entry.topic});
   }
   for (const link of titles.querySelectorAll('a')) {
-    if (reading && link.hash === location.hash) link.setAttribute('aria-current', 'true');
+    if (entry && link.hash === location.hash) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
   content.replaceChildren();
-  if (!reading) return;
+  if (!entry) return;
+  const practice = Number(grade.value) >= 7 ? window.SEL_MIDDLE_READINGS?.[entry.id] : null;
+  const reading = practice ? {...entry, ...practice, grade: gradeNames[Number(grade.value)]} : entry;
   const article = node('article');
   article.id = `reading-${reading.id}`;
   const heading = node('h2', reading.title);
@@ -122,7 +161,10 @@ function openReading() {
   article.append(heading, node('p', `${reading.grade}｜SEL：${reading.skill}`));
   const text = node('div', '', 'reading-passage');
   text.append(node('h3', '閱讀短文'), ...reading.text.map(value => node('p', value)));
-  article.append(text, node('h3', '閱讀測驗'), quiz(reading));
+  if (reading.table) text.append(evidenceTable(reading.table));
+  article.append(text, node('h3', reading.table ? '自然科素養題組' : '閱讀測驗'));
+  if (reading.focus) article.append(node('p', `評量重點｜${reading.focus}`));
+  article.append(quiz(reading));
   const reflection = node('section', '', 'reading-reflection');
   const example = node('details');
   example.append(node('summary', '看一個可能的回答'), node('p', reading.example));

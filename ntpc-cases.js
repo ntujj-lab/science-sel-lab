@@ -12,8 +12,9 @@ function element(tag, value) {
 for (const [index, unit] of window.NTPC_SEL.units.entries()) {
   const group = element('details');
   group.id = `unit-${index + 1}`;
-  picker.add(new Option(`${unit.name}（${unit.cases.length} 則）`, group.id));
-  group.append(element('summary', `${unit.name}（${unit.cases.length} 則）`));
+  const label = `${unit.name}（${unit.cases.length}）`;
+  picker.add(new Option(label, group.id));
+  group.append(element('summary', label));
   for (const [id, title, grade, pages, activity, sel, digital] of unit.cases) {
     const article = element('article');
     article.id = `ntpc-${id}`;

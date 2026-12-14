@@ -6,6 +6,7 @@
 #filters label { display:grid; font-weight:700; }
 #filters input,#filters select,#library button { color:var(--ink); font:inherit; padding:.5rem .75rem; min-height:2.7rem; border:1px solid #658273; border-radius:.35rem; background:white; }
 #filters input,#filters select { width:100%; }
+#filters #material option[data-empty], #filters #material:has(option[data-empty]:checked) { background-color:#e5e7eb; color:#343a40; }
 #library button { cursor:pointer; font-weight:700; }
 #library button:hover { background:#f0f7e9; }
 #library :is(button,input,select):focus-visible { outline:3px solid #316fc5; outline-offset:3px; }
@@ -46,3 +47,4 @@ body.worksheet-page > :not(#print-sheet) { display:none; }
   #print-sheet tr { break-inside:avoid; }
   #print-sheet thead { display:table-header-group; }
 }
+
