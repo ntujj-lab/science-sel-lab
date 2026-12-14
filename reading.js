@@ -170,7 +170,7 @@ function openReading() {
   example.append(node('summary', '看一個可能的回答'), node('p', reading.example));
   reflection.append(node('h3', 'SEL 反思'), node('p', reading.reflection), example);
   article.append(reflection, node('h3', '延伸活動'), anchor(`開啟 ${reading.module} 活動流程`, `lessons.html#material-${reading.module}`));
-  if (reading.source) article.append(node('p'), anchor('地震演練參考指引', reading.source));
+  if (reading.source) article.append(node('p'), anchor(reading.sourceLabel || '地震演練參考指引', reading.source));
   content.append(article);
   heading.focus({preventScroll:true});
   article.scrollIntoView();

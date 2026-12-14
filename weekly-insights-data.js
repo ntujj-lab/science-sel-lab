@@ -33,6 +33,16 @@ window.SEL_WEEKLY_INSIGHTS = [
           ['共同決策', '提案時說明哪一項觀察支持選擇，並說明考量了哪位使用者的需求。']
         ],
         sources: [{label:'OpenSciEd K.1｜能量與陽光', href:'https://openscied.org/instructional-materials/k-1-energy-sunlight/'}]
+      },
+      {
+        title: '韋伯太空望遠鏡為什麼用五層遮陽板？',
+        region: '美國', kind: '科學教學資源｜NASA Science',
+        summary: 'NASA 說明韋伯望遠鏡用五層薄膜隔開向陽面與觀測儀器。薄膜之間留有真空間隙，減少層間直接傳導，遮陽板的形狀也讓部分能量以熱輻射從層間側邊散出。工程團隊曾在真空與受控溫度下測試三分之一比例的模型。',
+        applications: [
+          ['區分傳熱方式', '在剖面圖用不同線型標示薄膜上的傳導和跨越間隙的輻射，再比較地面教室模型有空氣、太空遮陽板層間近真空這兩個條件。'],
+          ['用證據協商', '讓兩人分別為「增加層數」與「讓薄膜留有間隙」提出待測問題。彼此先重述，再一起圈出可以單獨比較其中一項因素的資料。']
+        ],
+        sources: [{label:'NASA Science｜韋伯望遠鏡遮陽板', href:'https://science.nasa.gov/mission/webb/webbs-sunshield/'}]
       }
     ]
   }
