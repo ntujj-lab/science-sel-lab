@@ -14,6 +14,7 @@
 - `curriculum.js` 由《國小國中自然科SEL課程研發總表》的 220 模組、24 個優先對照和 20 核心策略產生。更新總表後執行 `node scripts/import-curriculum.mjs <總表.xlsx> <bundled node_modules>`，以原盤點編號作為穩定識別碼。有現成教案可在總表的「既有教案編號」欄連到同 ID 的網站教材。
 - `curriculum-activities.js` 以盤點編號保存建議任務。教師教案原有活動流程與 EAR09 備課分析優先顯示。`ntpc-activity-steps.js` 以手冊課例編號保存流程摘要。
 - `reading.html` 與 `reading-data.js` 是學生閱讀、測驗和 SEL 反思的入口。`insights.html` 是教師參考的出版品、報導與研究索引。
+- `sel-resources-data.js` 保存外部教材的分類、來源、適用階段與授權。只有確認可公開再散布的原檔才放入 `external-sel/`，並在教材頁保留署名、原始檔案連結與授權說明。
 
 ## 教材與共編
 
