@@ -1,0 +1,11 @@
+.unit-picker { display:grid; gap:.3rem; max-width:27rem; margin-bottom:1.2rem; }
+.unit-picker label { font-weight:700; }
+.unit-picker select { font:inherit; min-height:2.7rem; padding:.45rem .7rem; border:1px solid var(--edge); border-radius:.35rem; color:var(--ink); background:white; }
+#handbook-units { display:grid; gap:.65rem; }
+#handbook-units details { border:1px solid var(--edge); border-radius:.4rem; padding:.8rem 1rem; background:white; }
+#handbook-units article { border-top:1px solid var(--edge); padding-top:.8rem; margin-top:.8rem; }
+#handbook-units article h3 { font-size:1.25rem; }
+#handbook-units article dl { display:grid; grid-template-columns:8rem minmax(0,1fr); gap:.45rem .65rem; }
+#handbook-units dt { font-weight:700; }
+#handbook-units dd { margin:0; }
+@media(max-width:560px) { #handbook-units article dl { grid-template-columns:1fr; gap:.15rem; } #handbook-units dd + dt { margin-top:.45rem; } }

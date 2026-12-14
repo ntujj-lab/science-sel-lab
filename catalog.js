@@ -1,6 +1,8 @@
 'use strict';
 
 const curriculum = window.SEL_CURRICULUM || {modules: [], strategies: [], notes: []};
+const handbook = window.NTPC_SEL || {units: [], connections: {}};
+const handbookById = new Map(handbook.units.flatMap(unit => unit.cases).map(item => [item[0], item]));
 const subjects = ['生活', '自然', '生物', '理化', '物理', '地球科學', '核心策略'];
 const original = (window.SEL_CATALOG || []).filter(record => subjects.includes(record.subject));
 const existingById = new Map(original.map(record => [record.id, record]));
@@ -12,6 +14,7 @@ const modules = curriculum.modules.map(row => {
     title: row.SEL融入活動, subject: row.學科, stage: row.學習階段,
     unit: row.課程單元, status: existing?.status || row.研發狀態,
     priority: row.開發優先 === '優先', inventory: row,
+    cases: (handbook.connections[row.盤點編號] || []).map(id => handbookById.get(id)).filter(Boolean),
     source: '國小國中自然科SEL課程研發總表・220模組總表', blocks: window.SEL_WORD_LESSONS?.[id]?.blocks || existing?.blocks || []
   };
 });
@@ -50,6 +53,10 @@ function link(text, href) {
   return anchor;
 }
 
+function statusLabel(record) {
+  return record.status === '候選' && record.cases?.length ? `案例（${record.cases.length}）` : record.status;
+}
+
 function renderBlocks(target, blocks) {
   for (const block of blocks) {
     if (block.type !== 'table') {
@@ -83,7 +90,7 @@ function renderEntry(record) {
   const code = record.code && record.code !== record.id ? `${record.code} / ${record.id}` : record.id;
   item.append(make('summary', `${code} · ${record.title}`));
   const tags = make('p');
-  for (const value of [record.stage, record.subject, record.status, record.priority && '優先開發', record.supplemental && '補充盤點', record.unit, record.track, record.duration].filter(Boolean)) {
+  for (const value of [record.stage, record.subject, statusLabel(record), record.priority && '優先開發', record.supplemental && '補充盤點', record.unit, record.track, record.duration].filter(Boolean)) {
     tags.append(make('span', value, 'tag'));
   }
   item.append(tags);
@@ -102,7 +109,17 @@ function renderEntry(record) {
       ['總表研發狀態', row.研發狀態], ['融入軌道', row.融入軌道], ['課綱代碼', row['課綱代碼（待核）'] || '待核對']
     ]) inventory.append(make('dt', label), make('dd', value));
     item.append(inventory);
-    if (!record.blocks.length) item.append(make('p', '本項為候選模組，教案與學習單待補。'));
+    if (!record.blocks.length) item.append(make('p', record.cases?.length ? '可先參考下列外部課例。本項的教案與學習單待補。' : '本項為候選模組，教案與學習單待補。'));
+  }
+  if (record.cases?.length) {
+    item.append(make('h3', '新北市 AI × SEL 參考課例'));
+    const list = make('ul');
+    for (const [id, title, grade] of record.cases) {
+      const entry = make('li');
+      entry.append(link(`${title}（${grade}）`, `ntpc-cases.html#ntpc-${id}`));
+      list.append(entry);
+    }
+    item.append(list);
   }
   if (record.worksheet) item.append(make('h3', '教師教案'));
   renderBlocks(item, record.blocks);
@@ -147,7 +164,8 @@ function updateResults() {
     primary.label = '研發總表與核心策略';
     extra.label = '歷次補充盤點';
     for (const record of available) {
-      (record.supplemental ? extra : primary).append(new Option(`${record.code || record.id}　${record.title}${record.priority ? '（優先）' : ''}（${record.status}）`, record.id));
+      const label = statusLabel(record);
+      (record.supplemental ? extra : primary).append(new Option(`${record.code || record.id}　${record.title}${record.priority ? '（優先）' : ''}${label.startsWith('案例') ? `　${label}` : `（${label}）`}`, record.id));
     }
     for (const group of [primary, extra]) if (group.children.length) material.append(group);
   }
