@@ -9,13 +9,17 @@ const existingById = new Map(original.map(record => [record.id, record]));
 const modules = curriculum.modules.map(row => {
   const id = row.既有教案編號 || row.盤點編號;
   const existing = existingById.get(id);
+  const wordLesson = window.SEL_WORD_LESSONS?.[id];
+  const draft = !row.既有教案編號 ? window.SEL_SUBJECT_LESSON_DRAFTS?.[row.盤點編號] : null;
   return {
-    ...existing, ...window.SEL_WORD_LESSONS?.[id], id, code: row.盤點編號,
+    ...draft, ...existing, ...wordLesson, id, code: row.盤點編號,
     title: row.SEL融入活動, subject: row.學科, stage: row.學習階段,
-    unit: row.課程單元, status: existing?.status || row.研發狀態,
+    unit: row.課程單元, status: existing?.status || (draft ? '初擬' : row.研發狀態),
     priority: row.開發優先 === '優先', inventory: row,
     cases: (handbook.connections[row.盤點編號] || []).map(id => handbookById.get(id)).filter(Boolean),
-    source: '國小國中自然科SEL課程研發總表・220模組總表', blocks: window.SEL_WORD_LESSONS?.[id]?.blocks || existing?.blocks || []
+    source: draft ? `本站依《國小國中自然科SEL課程研發總表》設計・${draft.publishedDate}`
+      : '國小國中自然科SEL課程研發總表・220模組總表',
+    blocks: wordLesson?.blocks || existing?.blocks || draft?.blocks || []
   };
 });
 const masterIds = new Set(modules.map(record => record.id));
@@ -62,6 +66,23 @@ function lessonCount(record) {
   if (record.worksheet || existingById.has(record.inventory?.既有教案編號)) lessonIds.add(record.id);
   if (existingById.get(record.related)?.worksheet) lessonIds.add(record.related);
   return lessonIds.size + (record.cases?.length || 0);
+}
+
+function renderGradeSevenProgress() {
+  const gradeSeven = modules.filter(record => record.stage === '國中七年級' && record.subject === '生物');
+  const completed = gradeSeven.filter(record => record.worksheet);
+  const next = gradeSeven.find(record => !record.worksheet);
+  document.querySelector('#grade-seven-count').textContent =
+    `共 ${gradeSeven.length} 個主題，${completed.length} 個已有本站教案，${gradeSeven.length - completed.length} 個待開發。`;
+  if (next) document.querySelector('#grade-seven-next').append('下一個待開發主題　',
+    link(`${next.code} ${next.unit}`, `#material-${next.id}`));
+  const list = document.querySelector('#grade-seven-topics');
+  for (const record of gradeSeven) {
+    const item = make('li');
+    item.append(link(`${record.code} ${record.unit}`, `#material-${record.id}`),
+      make('span', record.worksheet ? '教案已上架' : '待開發', record.worksheet ? 'progress-drafted' : ''));
+    list.append(item);
+  }
 }
 
 function renderBlocks(target, blocks) {
@@ -293,6 +314,7 @@ function openLinkedEntry() {
 for (const value of new Set(modules.map(record => record.stage))) stage.add(new Option(value, value));
 const noteList = document.querySelector('#curriculum-notes');
 for (const note of curriculum.notes) noteList.append(make('dt', note.項目), make('dd', note.說明));
+renderGradeSevenProgress();
 filters.addEventListener('input', event => {
   if (event.target === stage) {
     subject.value = '';

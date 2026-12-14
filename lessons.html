@@ -6,7 +6,7 @@
   <meta name="description" content="查詢生物、理化與地球科學的 SEL 教材，線上閱讀教案、評量與學生學習單。">
   <title>學科SEL教材｜自然科課程SEL融入實驗室</title>
   <link rel="stylesheet" href="site.css?v=unified-navigation">
-  <link rel="stylesheet" href="catalog.css?v=empty-style">
+  <link rel="stylesheet" href="catalog.css?v=grade-seven">
   <link rel="stylesheet" href="sel-resources.css?v=merged">
   <script defer src="data.js"></script>
   <script defer src="word-lessons.js"></script>
@@ -14,7 +14,8 @@
   <script defer src="ntpc-handbook.js"></script>
   <script defer src="lesson-analysis.js"></script>
   <script defer src="curriculum-activities.js"></script>
-  <script defer src="catalog.js?v=page-design"></script>
+  <script defer src="subject-lesson-drafts.js"></script>
+  <script defer src="catalog.js?v=grade-seven"></script>
   <script defer src="sel-resources-data.js?v=ai-sel"></script>
   <script defer src="sel-resources.js?v=merged"></script>
 </head>
@@ -37,6 +38,7 @@
       <p class="intro">依學習階段與學科查找研發教案，也可依類型瀏覽有來源的外部教材。</p>
       <nav class="subject-links" aria-label="教材入口">
         <a class="button" href="#library">研發總表教材</a>
+        <a class="button" href="#grade-seven-progress">七年級研發進度</a>
         <a class="button" href="?theme=ai-sel#external-resources">AI × SEL 課例</a>
         <a class="button" href="?theme=other#external-resources">其他外部教材</a>
       </nav>
@@ -55,6 +57,15 @@
       <p id="result-count" role="status" aria-live="polite"></p>
       <div id="results"></div>
       <button type="button" id="show-more" hidden>顯示更多符合的教材</button>
+    </section>
+    <section class="wrap grade-progress" id="grade-seven-progress" aria-labelledby="grade-seven-title">
+      <h2 id="grade-seven-title">七年級生物研發進度</h2>
+      <p class="lead" id="grade-seven-count"></p>
+      <p id="grade-seven-next"></p>
+      <details>
+        <summary>依研發總表順序查看主題</summary>
+        <ol id="grade-seven-topics"></ol>
+      </details>
     </section>
     <section class="wrap resource-library" id="external-resources" aria-labelledby="resource-heading">
       <h2 id="resource-heading">外部教材資源</h2>
