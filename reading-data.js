@@ -2,6 +2,14 @@
 
 window.SEL_READINGS = [
   {
+    id:'brain-body-clues', subject:'生物', grades:[7], topic:'生物與人體',
+    title:'心跳一樣快，感受也一樣嗎？', grade:'國中七年級', module:'BIO22',
+    skill:'自我覺察、人際關係技巧',
+    reflection:'角色要上台，同伴說：「你心跳快，一定很害怕。」如果你是同伴，請把這句話改成一個尊重的提問，再提出一項由對方選擇的協助。',
+    example:'你想說說現在的感受，還是想先看提示卡？如果你願意，我可以陪你練第一句。',
+    source:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9010774/', sourceLabel:'教師延伸閱讀｜腦部網路與壓力反應'
+  },
+  {
     id:'toy-wheel-gap', subject:'生活', grades:[1,2], topic:'玩具與材料',
     title:'小車的輪子怎麼不轉了？', grade:'國小一、二年級', module:'EL06',
     skill:'自我管理、人際關係技巧', focus:'看圖表、比較做法和結果',
