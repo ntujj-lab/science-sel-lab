@@ -21,7 +21,7 @@ function anchor(label, href) {
   return link;
 }
 
-const gradeNames = ['', '國小一年級', '國小二年級', '國小三年級', '國小四年級', '國小五年級', '國小六年級', '國中七年級', '國中八年級', '國中九年級'];
+const gradeNames = ['', '國小一年級', '國小二年級', '國小三年級', '國小四年級', '國小五年級', '國小六年級', '國中七年級', '國中八年級', '國中九年級', '高中一年級', '高中二年級', '高中三年級'];
 const availableGrades = [...new Set(readings.flatMap(item => item.grades))].sort((a, b) => a - b);
 
 function setOptions(select, placeholder, options, selected) {
@@ -152,8 +152,9 @@ function openReading() {
   }
   content.replaceChildren();
   if (!entry) return;
-  const practice = Number(grade.value) >= 7 ? window.SEL_MIDDLE_READINGS?.[entry.id] : null;
-  const reading = practice ? {...entry, ...practice, grade: gradeNames[Number(grade.value)]} : entry;
+  const currentGrade = Number(grade.value);
+  const practice = currentGrade >= 7 && currentGrade <= 9 ? window.SEL_MIDDLE_READINGS?.[entry.id] : null;
+  const reading = {...entry, ...practice, grade: gradeNames[currentGrade]};
   const article = node('article');
   article.id = `reading-${reading.id}`;
   const heading = node('h2', reading.title);
@@ -165,11 +166,20 @@ function openReading() {
   article.append(text, node('h3', reading.table ? '自然科素養題組' : '閱讀測驗'));
   if (reading.focus) article.append(node('p', `評量重點｜${reading.focus}`));
   article.append(quiz(reading));
+  if (reading.reasoning) {
+    const [prompt, response] = reading.reasoning;
+    const model = node('details');
+    model.append(node('summary', '看作答要點'), node('p', response));
+    const extension = node('section', '', 'reading-reflection');
+    extension.append(node('h3', '學科延伸題'), node('p', prompt), model);
+    article.append(extension);
+  }
   const reflection = node('section', '', 'reading-reflection');
   const example = node('details');
   example.append(node('summary', '看一個可能的回答'), node('p', reading.example));
   reflection.append(node('h3', 'SEL 反思（不計分）'), node('p', reading.reflection), example);
-  article.append(reflection, node('h3', '延伸活動'), anchor(`開啟 ${reading.module} 活動流程`, `lessons.html#material-${reading.module}`));
+  article.append(reflection);
+  if (reading.module) article.append(node('h3', '延伸活動'), anchor(`開啟 ${reading.module} 活動流程`, `lessons.html#material-${reading.module}`));
   if (reading.source) article.append(node('p'), anchor(reading.sourceLabel || '地震演練參考指引', reading.source));
   content.append(article);
   heading.focus({preventScroll:true});
@@ -188,4 +198,3 @@ topic.addEventListener('change', () => changeFilters({grade: grade.value, subjec
 window.addEventListener('hashchange', openReading);
 renderFilters();
 openReading();
-
