@@ -54,6 +54,7 @@
       element('p', item.provider, 'resource-meta'), element('p', item.summary),
       element('p', 'SEL 重點｜' + item.skills.join('、')));
     if (item.ai) card.append(element('p', 'AI 運用｜' + item.ai));
+    if (item.stages.length > 1) card.append(element('p', '跨年段選用時，請依原教材年級選取活動。國小優先使用圖卡與單一比較，國中可再加入多筆證據與方案取捨。'));
     if (item.activities) card.append(activityList('原課程流程摘要', item.activities));
     const links = element('div', '', 'resource-links');
     links.append(link('來源頁', item.source));

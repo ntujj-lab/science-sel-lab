@@ -196,6 +196,9 @@ function renderEntry(record) {
   navigation.append(link('此教材的連結', `#material-${record.id}`));
   if (record.related) navigation.append(link('查看對應教案', `#material-${record.related}`));
   item.append(navigation);
+  if (record.supplemental && record.status === '候選') {
+    item.append(make('p', '適用年段待確認。此筆為供備課參考的候選活動。'));
+  }
   if (record.inventory) {
     const row = record.inventory;
     const inventory = make('dl', null, 'inventory');
@@ -207,7 +210,7 @@ function renderEntry(record) {
     if (!record.blocks.length && !window.SEL_LESSON_ANALYSIS?.[record.id]) item.append(make('p', record.cases?.length ? '可先參考下列外部課例。本項的教案與學習單待補。' : '本項為候選模組，教案與學習單待補。'));
   }
   if (record.cases?.length) {
-    item.append(make('h3', '新北市 AI × SEL 參考課例'));
+    item.append(make('h3', '新北市 AI × SEL 參考課例（原授課年級）'));
     const list = make('ul');
     for (const [id, title, grade] of record.cases) {
       const entry = make('li');
