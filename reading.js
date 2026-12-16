@@ -23,6 +23,12 @@ function anchor(label, href) {
 
 const gradeNames = ['', '國小一年級', '國小二年級', '國小三年級', '國小四年級', '國小五年級', '國小六年級', '國中七年級', '國中八年級', '國中九年級', '高中一年級', '高中二年級', '高中三年級'];
 const availableGrades = [...new Set(readings.flatMap(item => item.grades))].sort((a, b) => a - b);
+const elementaryScienceSubjects = new Set(['生物', '理化', '地球科學']);
+
+function subjectForGrade(reading, year) {
+  if (year >= 3 && year <= 6 && elementaryScienceSubjects.has(reading.subject)) return '自然';
+  return reading.subject;
+}
 
 function setOptions(select, placeholder, options, selected) {
   select.replaceChildren(new Option(placeholder, ''));
@@ -32,11 +38,12 @@ function setOptions(select, placeholder, options, selected) {
 
 function renderFilters(selection = {}) {
   setOptions(grade, '請選年級', availableGrades.map(value => [value, gradeNames[value]]), selection.grade);
-  const gradeMatches = readings.filter(item => item.grades.includes(Number(grade.value)));
-  const subjects = [...new Set(gradeMatches.map(item => item.subject))];
+  const year = Number(grade.value);
+  const gradeMatches = readings.filter(item => item.grades.includes(year));
+  const subjects = [...new Set(gradeMatches.map(item => subjectForGrade(item, year)))];
   setOptions(subject, '請選科目', subjects.map(value => [value, value]), selection.subject);
   subject.parentElement.hidden = !grade.value;
-  const subjectMatches = gradeMatches.filter(item => item.subject === subject.value);
+  const subjectMatches = gradeMatches.filter(item => subjectForGrade(item, year) === subject.value);
   const topicCounts = new Map();
   for (const item of subjectMatches) topicCounts.set(item.topic, (topicCounts.get(item.topic) || 0) + 1);
   setOptions(topic, '請選主題', [...topicCounts].map(([name, total]) => [name, `${name}（${total}）`]), selection.topic);
@@ -144,7 +151,8 @@ function openReading() {
   const entry = readings.find(item => `#reading-${item.id}` === location.hash);
   if (entry) {
     const selectedGrade = Number(grade.value);
-    renderFilters({grade: entry.grades.includes(selectedGrade) ? selectedGrade : entry.grades[0], subject: entry.subject, topic: entry.topic});
+    const year = entry.grades.includes(selectedGrade) ? selectedGrade : entry.grades[0];
+    renderFilters({grade: year, subject: subjectForGrade(entry, year), topic: entry.topic});
   }
   for (const link of titles.querySelectorAll('a')) {
     if (entry && link.hash === location.hash) link.setAttribute('aria-current', 'true');
