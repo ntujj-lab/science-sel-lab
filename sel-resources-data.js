@@ -2,6 +2,56 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id:'luodong-forest-inventory', category:'生物', region:'臺灣', stages:['國中'], language:'中文', kind:'野外調查與學習單',
+    title:'綠色寶藏｜從樣區調查看森林的價值', provider:'林業保育署宜蘭分署 · 羅東自然教育中心',
+    summary:'以樣區調查和每木測量形成林木紀錄，再討論資料可以支持哪些森林經營與利用選擇。原站提供分組樣區圖、植物圖卡、簡報及紀錄表。',
+    skills:['人際關係技巧','負責任的決定'], module:'BIO53',
+    steps:['用相同面積和紀錄規則比較兩個校園樣區，分開記錄樹種數和株數。','小組輪換辨識、計數和覆核角色，遇到看法不同時先重述對方觀察，再標記有待辨認的樹種。','用一筆調查資料和一項校園使用需求提出試辦觀察點，留下可重做的調查方法。'],
+    source:'https://yilan.forest.gov.tw/public/0005719', file:'https://yilan.forest.gov.tw/file/78972',
+    materials:{title:'原站教學簡報',href:'https://yilan.forest.gov.tw/file/78975'},
+    rights:'原始附件由林業保育署宜蘭分署提供。'
+  },
+  {
+    id:'moenv-biodiversity-ecotourism', category:'生物', region:'臺灣', stages:['國中'], language:'中文', kind:'環境教育課程',
+    title:'生物多樣性、山林保育及生態旅遊', provider:'環境部環境探索館',
+    summary:'以保育策略、山林管理及生態旅遊介紹生物多樣性的價值。國中轉用可聚焦保育與遊憩，讓學生以棲地線索比較管理方案。',
+    skills:['社會覺察','負責任的決定'], module:'BIO53',
+    steps:['用校園或步道情境找出動物棲息、社區遊憩及維護通行三種需求。','同伴交換角色，先重述原角色的理由，再根據觀察紀錄比較兩個方案。','決定一項小規模措施，寫出要觀察的變化和何時調整。'],
+    source:'https://eeis.moenv.gov.tw/EELib/Detail.aspx?Iid=0&TMid=0&id=6&type=6',
+    rights:'來源頁提供教材附件，引用時須註明資料來源並遵守原站非商業使用說明。'
+  },
+  {
+    id:'noaa-heat-islands', category:'地球科學', region:'國外', stages:['國中','高中'], language:'英文', kind:'資料探究與學生學習單',
+    title:'用熱島資料找出社區的優先改善點', provider:'美國國家海洋暨大氣總署（NOAA） · Data in the Classroom',
+    summary:'五個分段活動透過互動地圖與圖表比較氣溫和地表溫度，檢視地表覆蓋與植被如何影響熱點，再用資料支持降溫方案。',
+    skills:['社會覺察','負責任的決定'], module:'EAR31',
+    steps:['先比較同時段的校園地表溫度與氣溫，用圖例和單位辨認兩種資料。','請角色說出等候、通行及照護等不同需求，組員先重述需求，再挑一處優先評估。','提案寫下量測配對、回訪時間和維持動線的做法，作為檢視試行效果的依據。'],
+    source:'https://www.noaa.gov/office-education/data-in-classroom/heat-islands-for-teachers',
+    file:'https://www.noaa.gov/sites/default/files/2025-09/DITC-Heat-Islands-Worksheets-v01.pdf',
+    materials:{title:'原站教師手冊',href:'https://www.noaa.gov/media/file/heatislands-teacherguide-2025'},
+    rights:'教師手冊與可填寫學習單由 NOAA 提供。'
+  },
+  {
+    id:'nasa-jpl-temperature-trends', category:'地球科學', region:'國外', stages:['國小高年級','高中'], language:'英文', kind:'圖表探究與繪圖學習單',
+    title:'一段降溫能代表長期趨勢嗎？', provider:'NASA 噴射推進實驗室（JPL）教育資源',
+    summary:'國小版分組畫出各時段的氣溫資料，再接成一張長期趨勢圖。高中版可用試算表檢查時間範圍與圖軸如何影響解讀。',
+    skills:['自我管理','人際關係技巧'], module:'EAR29',
+    steps:['國小以相同圖軸接合各組圖表，指出一小段變化與整張趨勢圖的差別。','高中交換檢查圖軸與取樣時間。遇到相異結論，先問對方使用哪段資料，再共同決定需要補看的區間。','請學生重寫一句有起訖時間和資料依據的敘述，保留因同伴提醒而修正的部分。'],
+    source:'https://www.jpl.nasa.gov/edu/resources/lesson-plan/graphing-global-temperature-trends/',
+    file:'https://d2pn8kiwq2w21t.cloudfront.net/documents/globaltemp_worksheet_bZqevqq.pdf',
+    rights:'繪圖學習單與原始資料連結由 NASA/JPL-Caltech 提供。'
+  },
+  {
+    id:'teachengineering-closing-circuits', category:'理化', region:'國外', stages:['國小中年級','國小高年級'], language:'英文', kind:'探究活動與學生學習單',
+    title:'燈泡不亮，先檢查哪一段？', provider:'TeachEngineering · 科羅拉多大學波德分校',
+    summary:'以電池、導線和燈泡比較不同接法，判斷何時形成閉合電路。學生兩人合作完成學習單，再和另一組核對。',
+    skills:['自我管理','人際關係技巧'], module:'EM24',
+    steps:['先畫簡單電路圖，預測哪些接法能讓燈泡亮起。','一次只換一個接點。小組分工接線、查圖，輪流說出要驗證的理由。','遇到燈泡不亮，先重述同伴想檢查的地方，再圈出改過的接點與結果。'],
+    source:'https://www.teachengineering.org/activities/cub_electricity_lesson03_activity1',
+    file:'https://www.teachengineering.org/content/cub_/activities/cub_electricity/cub_electricity_lesson03_activity1_worksheet_v1_sas.pdf',
+    rights:'學生學習單由 TeachEngineering 提供，依來源頁及檔案標示使用。'
+  },
+  {
     id: 'ai-sel-happiness', theme: 'ai-sel', category: '通用活動', region: '臺灣', stages: ['國小高年級'], language: '中文', kind: '藝術跨域教案',
     title: '藝起幸福探索之旅', provider: '桃園市大忠國小、大竹國小 · 臺灣藝術教育網',
     summary: '原課程共 20 節，從閱讀與音樂出發，結合表情演繹、生成圖像與歌曲，讓學生覺察情緒並練習正向表達。',
@@ -187,4 +237,3 @@ window.SEL_EXTERNAL_RESOURCES = [
     rights: '原始評估表可在來源網站閱讀。'
   }
 ];
-

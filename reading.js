@@ -168,10 +168,12 @@ function openReading() {
   const heading = node('h2', reading.title);
   heading.tabIndex = -1;
   article.append(heading, node('p', `${reading.grade}｜SEL：${reading.skill}`));
-  const text = node('div', '', 'reading-passage');
-  text.append(node('h3', '閱讀短文'), ...reading.text.map(value => node('p', value)));
-  if (reading.table) text.append(evidenceTable(reading.table));
-  article.append(text, node('h3', reading.table ? '自然科素養題組' : '閱讀測驗'));
+  const passage = node('div', '', 'reading-passage');
+  const paragraphs = node('div', '', 'reading-paragraphs');
+  paragraphs.append(...reading.text.map(value => node('p', value)));
+  passage.append(node('h3', '閱讀短文'), paragraphs);
+  if (reading.table) passage.append(evidenceTable(reading.table));
+  article.append(passage, node('h3', currentGrade <= 2 ? '閱讀測驗' : '自然科素養題組'));
   if (reading.focus) article.append(node('p', `評量重點｜${reading.focus}`));
   article.append(quiz(reading));
   if (reading.reasoning) {
@@ -188,7 +190,11 @@ function openReading() {
   reflection.append(node('h3', 'SEL 反思（不計分）'), node('p', reading.reflection), example);
   article.append(reflection);
   if (reading.module) article.append(node('h3', '延伸活動'), anchor(`開啟 ${reading.module} 活動流程`, `lessons.html#material-${reading.module}`));
-  if (reading.source) article.append(node('p'), anchor(reading.sourceLabel || '地震演練參考指引', reading.source));
+  if (reading.source) {
+    const reference = node('p', '', 'reading-source');
+    reference.append(anchor(reading.sourceLabel || '地震演練參考指引', reading.source));
+    article.append(reference);
+  }
   content.append(article);
   heading.focus({preventScroll:true});
   article.scrollIntoView();
