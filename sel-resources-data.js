@@ -2,6 +2,21 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id:'teachengineering-seeing-sound', category:'理化', region:'國外',
+    stages:['國小中年級','國小高年級'], language:'英文', kind:'聲音探究與學生學習單',
+    title:'看見聲音的振動', provider:'TeachEngineering · 科羅拉多大學波德分校',
+    summary:'原活動適合三至五年級。學生兩人一組在不同活動站觀察發聲物體，比較聲音高低與強弱，並用學習單記錄振動線索。',
+    skills:['社會覺察','人際關係技巧'], module:'EM14',
+    steps:[
+      '用教室裡的弦或直尺輕柔示範，比較改變一項條件前後的振動與聲音。學生把所見振動和所聽聲音分開記。',
+      '兩人交換紀錄。先重述對方觀察到的線索，再選一個需要重查的條件。學生可選擇看圖、記錄或請小組暫停。',
+      '收回有對照的觀察紀錄與一則修正。檢查學生是否用振動線索支持比較，並指出採用了同伴哪一項觀察。'
+    ],
+    source:'https://www.teachengineering.org/activities/cub_energy2_lesson05_activity1',
+    file:'https://www.teachengineering.org/content/cub_/activities/cub_energy2/cub_energy2_lesson05_activity1_worksheet.pdf',
+    rights:'原始學習單由 TeachEngineering 提供，使用時請保留來源標示。'
+  },
+  {
     id:'luodong-forest-inventory', category:'生物', region:'臺灣', stages:['國中'], language:'中文', kind:'野外調查與學習單',
     title:'綠色寶藏｜從樣區調查看森林的價值', provider:'林業保育署宜蘭分署 · 羅東自然教育中心',
     summary:'以樣區調查和每木測量形成林木紀錄，再討論資料可以支持哪些森林經營與利用選擇。原站提供分組樣區圖、植物圖卡、簡報及紀錄表。',
