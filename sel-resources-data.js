@@ -2,6 +2,21 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id:'waikato-rain-gauge', category:'地球科學', region:'國外', stages:['國小中年級'], language:'英文',
+    kind:'氣象觀測教案與學生指引', title:'自製雨量筒｜怎麼做出可比較的雨量紀錄？',
+    provider:'Science Learning Hub · 紐西蘭懷卡托大學',
+    summary:'原活動引導學生製作簡易雨量筒、記錄和解讀降雨資料，並討論觀測結果是否可靠。附件包含教師背景、器材與學生操作指引。',
+    skills:['社會覺察','人際關係技巧'], module:'EM16',
+    steps:[
+      '先在位置圖標出空地及屋簷。用同款雨量筒、同一開始時間與等長時段，比較設置位置。由教師備妥器材，學生負責讀值與記錄。',
+      '兩人發現不同讀值時，先互相重述做法，再用提問查核筒口上方、放置時間和讀值方法。',
+      '小組交出一張觀測表，註明地點、時段及毫米讀值，並用一句話記下同伴的觀察如何影響下一輪做法。'
+    ],
+    source:'https://www.sciencelearn.org.nz/resources/2206-making-a-rain-gauge',
+    materials:{title:'原站 Word 教案與學生指引',href:'https://www.datocms-assets.com/117510/1722402937-making_a_rain_gauge.docx'},
+    rights:'原始附件由紐西蘭 Science Learning Hub 提供。'
+  },
+  {
     id:'teachengineering-seeing-sound', category:'理化', region:'國外',
     stages:['國小中年級','國小高年級'], language:'英文', kind:'聲音探究與學生學習單',
     title:'看見聲音的振動', provider:'TeachEngineering · 科羅拉多大學波德分校',
