@@ -2,6 +2,21 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id:'iet-magnetic-materials', category:'理化', region:'國外', stages:['國小中年級'], language:'英文',
+    kind:'磁性探究活動與簡報', title:'磁鐵怎麼作用？｜從日常物品檢查猜想',
+    provider:'IET Education · 英國工程技術學會',
+    summary:'原活動為英國小學 KS2 設計。學生預測日常用品會不會被磁鐵吸住，再逐件測試，嘗試從材料解釋結果。原站提供活動指引與簡報。',
+    skills:['自我管理','人際關係技巧'], module:'EM11',
+    steps:[
+      '請學生先寫預測和理由，再用教室用磁鐵比較顏色相近的鋼製迴紋針與鋁片，固定磁鐵和測試距離。',
+      '遇到不同預測時，兩人先重述彼此的理由，再輪流操作一次。保留原先的猜想，將重測結果另寫一欄。',
+      '請學生圈出使自己保留或修正猜想的一筆結果，說明查證過程中採用了同伴哪一項觀察。'
+    ],
+    source:'https://education.theiet.org/primary/teaching-resources/how-do-magnets-work',
+    materials:{title:'原站活動與教師指引（Word）',href:'https://education.theiet.org/media/9095/how-do-magnets-work-activity.doc'},
+    rights:'原始活動指引與教學簡報由 IET Education 提供，兩份附件均可從來源頁開啟。'
+  },
+  {
     id:'waikato-rain-gauge', category:'地球科學', region:'國外', stages:['國小中年級'], language:'英文',
     kind:'氣象觀測教案與學生指引', title:'自製雨量筒｜怎麼做出可比較的雨量紀錄？',
     provider:'Science Learning Hub · 紐西蘭懷卡托大學',
