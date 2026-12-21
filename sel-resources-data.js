@@ -2,6 +2,20 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id:'jingliao-rainwater-reuse', category:'地球科學', region:'臺灣',
+    stages:['國小中年級','國小高年級'], language:'中文', kind:'永續校園課例與學習單',
+    title:'如雨得水｜從校園雨撲滿認識用水', provider:'臺南市後壁區菁寮國小 · 教育部永續校園',
+    summary:'原課例適合三至六年級。學生觀察校內雨水回收設施、畫出回收路徑，並以逐週水表讀值認識回收雨水的實際用量。',
+    skills:['社會覺察','負責任的決定'], module:'ES32',
+    steps:[
+      '用校園照片、設施圖或模型，畫出雨水從集水處到貯水桶，再到指定用水處的路徑。',
+      '高年級用公開教材的紀錄表或教師提供的模擬資料，比較本週用量與下週應保留的水量。交換角色說明不同用水需求，再用資料協商。',
+      '請各組交出附箭頭的水路圖與一張分配表，保留同伴提出的需求，以及實施後要查看的水表讀值或桶內刻度。'
+    ],
+    source:'https://ws-proj.moe.edu.tw/001/Upload/568/relfile/13271/9751/908a71a6-fe27-402a-bb44-f80a60921995.pdf#page=6',
+    rights:'原始教案由菁寮國小編寫，教育部網站公開。從 PDF 第 6 頁起可查閱相關教案與後續學習單。'
+  },
+  {
     id:'iet-magnetic-materials', category:'理化', region:'國外', stages:['國小中年級'], language:'英文',
     kind:'磁性探究活動與簡報', title:'磁鐵怎麼作用？｜從日常物品檢查猜想',
     provider:'IET Education · 英國工程技術學會',
