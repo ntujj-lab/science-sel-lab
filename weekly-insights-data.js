@@ -2,6 +2,31 @@
 
 window.SEL_WEEKLY_INSIGHTS = [
   {
+    date: '2026-12-21',
+    entries: [
+      {
+        title: '校園昆蟲調查怎麼分工、怎麼判讀？',
+        region: '臺灣', kind: '校園生態課例｜國小五、六年級',
+        summary: '長榮大學國際珍古德根與芽生態教育中心以五感觀察與工具使用作為起點，再帶學生分組尋找校園昆蟲、記錄線索，並使用圖鑑及 iNaturalist 整理觀察。',
+        applications: [
+          ['比較調查資料', '讓兩組在同一時段，用相同時間觀察等面積的花圃與草地。逐筆記下地點、時間與可辨識特徵，分開標記已確認和待查的紀錄。'],
+          ['合作與查證', '輪流擔任觀察者、記錄者和覆核者。辨認有分歧時先重述同伴指出的特徵，再一起查圖鑑。教師可從修訂紀錄看出學生是否寫明採用或保留了哪一項判斷及其理由。']
+        ],
+        sources: [{label:'長榮大學國際珍古德根與芽生態教育中心｜校園生態調查', href:'https://dweb.cjcu.edu.tw/rsec/article/6988'}]
+      },
+      {
+        title: '科學討論怎麼容許我們改變主張？',
+        region: '美國', kind: '科學論證教學指引｜可用於國中',
+        summary: '加州大學柏克萊分校勞倫斯科學館的 BEETLES 指引，讓學生先提出主張，再檢視各方證據與推理。學生可以暫緩選邊，聽完同伴說明後再調整主張。',
+        applications: [
+          ['控制變因與證據判讀', '比較紙直升機的兩種翼長。固定紙材、配重與落下高度，重複計時。各組引用至少兩筆紀錄說明哪種設計在這次測試中落得較慢，並指出尚未控制的因素。'],
+          ['尊重異議與修訂', '用「我聽到你的理由是……我想再看這筆資料」回應。離堂卡記下討論前後的主張，以及一筆讓自己修正或保留主張的證據，供教師觀察傾聽和推理。']
+        ],
+        sources: [{label:'Lawrence Hall of Science｜Argumentation Routine', href:'https://lawrencehallofscience.org/environmental-learning/instructional-library/argumentation-routine/'}]
+      }
+    ]
+  },
+  {
     date: '2026-12-14',
     entries: [
       {
@@ -47,4 +72,3 @@ window.SEL_WEEKLY_INSIGHTS = [
     ]
   }
 ];
-
