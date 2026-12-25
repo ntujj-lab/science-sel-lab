@@ -2,6 +2,20 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id:'teachengineering-stop-heat', category:'理化', region:'國外', stages:['國小中年級','國小高年級'], language:'英文',
+    kind:'隔熱探究活動與學習單', title:'哪種包覆方式能減慢散熱？', provider:'TeachEngineering',
+    summary:'原活動供三至五年級使用。學生比較報紙、羊毛、鋁箔與薄塑膠的隔熱表現，以溫度紀錄說明哪種包覆在這次測試中讓溫水冷得較慢。',
+    skills:['人際關係技巧','負責任的決定'], module:'PC19',
+    steps:[
+      '用同款杯子、等量溫水和接近的起始溫度，比較兩種包覆材料。在同一環境測相同時間，記下各組降溫多少。',
+      '比較兩組設計前，先重述同伴建議使用的材料和理由，再一起指定下一輪只改變的條件，例如包覆材料。',
+      '請學生繳交附有時間和溫度的紀錄，說明哪一筆數據支持選擇，以及採用了同伴哪項建議。'
+    ],
+    source:'https://www.teachengineering.org/activities/cub_energy2_lesson02_activity2',
+    file:'https://www.teachengineering.org/content/cub_/activities/cub_energy2/cub_energy2_lesson02_activity2_worksheet.pdf',
+    rights:'原始活動與學生學習單由 TeachEngineering 提供。'
+  },
+  {
     id:'jingliao-rainwater-reuse', category:'地球科學', region:'臺灣',
     stages:['國小中年級','國小高年級'], language:'中文', kind:'永續校園課例與學習單',
     title:'如雨得水｜從校園雨撲滿認識用水', provider:'臺南市後壁區菁寮國小 · 教育部永續校園',
