@@ -2,6 +2,22 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id:'ukpoms-flower-insect-count', category:'生物', region:'國外',
+    stages:['國小高年級'], language:'英文', kind:'公民科學觀察指引與紀錄表',
+    title:'花邊的訪客｜用十分鐘觀察訪花昆蟲', provider:'UK Pollinator Monitoring Scheme',
+    summary:'英國授粉昆蟲監測計畫以固定大小的樣區和十分鐘觀察紀錄訪花昆蟲，同時登記目標花數及天候。本站將觀察方法轉用為臺灣校園課堂練習。',
+    skills:['社會覺察','人際關係技巧'], module:'ES06',
+    steps:[
+      '選擇校園中便於觀察的開花植物，畫出等面積樣區，在同一時段各觀察十分鐘，記下目標花數、昆蟲紀錄及天候。',
+      '兩人一組輪流計時、觀察與記錄。遇到判斷不同時先重述同伴看見的線索，再協議哪些應記為待確認。',
+      '交回觀察表和一條暫時結論。請學生指出一項相同的觀察條件、仍可能造成差異的一項因素，以及因同伴提醒而修正的一筆紀錄。'
+    ],
+    source:'https://ukpoms.org.uk/fit-counts',
+    file:'https://ukpoms.org.uk/sites/default/files/pdf/FIT%20Count%20survey%20form%20v7.pdf',
+    materials:{title:'原站快速指引',href:'https://ukpoms.org.uk/sites/default/files/pdf/UKPoMS-FIT-Count-Guide-CMYK.pdf'},
+    rights:'觀察紀錄表與快速指引由 UK Pollinator Monitoring Scheme 提供。'
+  },
+  {
     id:'teachengineering-stop-heat', category:'理化', region:'國外', stages:['國小中年級','國小高年級'], language:'英文',
     kind:'隔熱探究活動與學習單', title:'哪種包覆方式能減慢散熱？', provider:'TeachEngineering',
     summary:'原活動供三至五年級使用。學生比較報紙、羊毛、鋁箔與薄塑膠的隔熱表現，以溫度紀錄說明哪種包覆在這次測試中讓溫水冷得較慢。',
