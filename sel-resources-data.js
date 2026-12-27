@@ -2,6 +2,21 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id:'sfi-curious-minds-paper-bridge', category:'理化', region:'國外',
+    stages:['國小低年級'], language:'英文', kind:'紙橋設計課堂手冊',
+    title:'搭一座紙橋｜哪一種摺法撐得住？', provider:'Science Foundation Ireland · Curious Minds',
+    summary:'愛爾蘭的小學 STEM 手冊讓學生比較不同紙橋形狀，用相同張數的紙測試承重。本站將紙橋試驗轉用於低年級的玩具與材料活動。',
+    skills:['自我管理','人際關係技巧'], module:'EL06',
+    steps:[
+      '用兩張一樣的紙做平紙橋和摺邊紙橋。兩次使用同樣間距的橋墩，在橋中央放同一塊輕積木，畫下看見的結果。',
+      '第一次撐不住時，請學生先說出想請人幫忙的地方。兩人換手操作，先說好下一輪只改哪一項做法。',
+      '請學生交出兩次試驗圖，口頭指出改變的摺法、觀察到的結果，以及自己如何提出或回應一次求助。'
+    ],
+    source:'https://www.sfi.ie/site-files/primary-science/media/pdfs/col/Curious_Minds_Resource_-_Design_a_bridge.pdf#page=4',
+    file:'https://www.sfi.ie/site-files/primary-science/media/pdfs/col/Curious_Minds_Resource_-_Design_a_bridge.pdf',
+    rights:'原始教學手冊由愛爾蘭科學基金會 Curious Minds 提供。'
+  },
+  {
     id:'ukpoms-flower-insect-count', category:'生物', region:'國外',
     stages:['國小高年級'], language:'英文', kind:'公民科學觀察指引與紀錄表',
     title:'花邊的訪客｜用十分鐘觀察訪花昆蟲', provider:'UK Pollinator Monitoring Scheme',

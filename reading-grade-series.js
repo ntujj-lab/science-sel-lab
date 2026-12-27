@@ -18,13 +18,17 @@ function gradeReading({grade, reference, data, ...reading}) {
 
 window.SEL_READINGS.push(...[
   {
-    id:'grade1-paper-path', grade:1, subject:'生活', topic:'玩具與材料', module:'EL06', reference:elementaryLife,
+    id:'grade1-paper-path', grade:1, subject:'生活', topic:'玩具與材料', module:'EL06', reference:['Curious Minds｜設計一座橋','https://www.sfi.ie/site-files/primary-science/media/pdfs/col/Curious_Minds_Resource_-_Design_a_bridge.pdf#page=4'],
     title:'紙橋彎了，可以再試哪一步？', skill:'自我管理、人際關係技巧',
     focus:'觀察改變的做法和結果',
-    text:["小樂把積木放上紙橋，紙橋一下就彎了。她想把橋收起來。小恩問：「要不要把紙的兩邊往上摺，再試一次？」","他們用同一張紙、同一塊積木和原來的橋墩再試一次。"],
+    text:[
+      '小樂和小恩想搭一座紙橋，讓一塊積木停在橋上。他們把平平的紙架在兩個橋墩上。一放積木，紙橋就彎了。',
+      '小樂有點急，想先把橋收起來。小恩問：「我們把紙的兩邊往上摺，再試一次，好嗎？」',
+      '他們換了一張一樣的紙，把兩邊往上摺。兩人用原來的橋墩，也把同一塊積木放在橋的中間。'
+    ],
     data:[['紙橋','放上一塊積木後'],['平平的紙','橋彎下去'],['兩邊向上摺','橋還撐得住']],
     questions:[['哪一座橋放上積木後還撐得住？',['平平的紙橋','兩邊摺起的紙橋','兩座都撐得住'],1,'第二筆記錄寫著「橋還撐得住」。'],['他們試著改變什麼？',['橋的紙怎麼摺','積木有多重','橋墩有幾個'],0,'他們只改摺法，用原本的積木和橋墩。']],
-    reflection:'第一試沒有成功。請畫出或說出你會請同伴一起試的一件事。', example:'我有點急。你可以幫我扶住紙，我們再摺一次嗎？'
+    reflection:'第一次試了沒成功。請畫出或說出你想邀同伴一起做的下一步。', example:'我有點急。你可以幫我扶住紙，我們再摺一次嗎？'
   },
   {
     id:'grade2-flag-wind', grade:2, subject:'生活', topic:'天氣變化', module:'EL04', reference:elementaryLife,
