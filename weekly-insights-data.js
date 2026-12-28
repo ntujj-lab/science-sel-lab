@@ -2,6 +2,31 @@
 
 window.SEL_WEEKLY_INSIGHTS = [
   {
+    date: '2026-12-28',
+    entries: [
+      {
+        title: '從校園影子走進影戲',
+        region: '臺灣', kind: '校園自然課例｜國小低年級',
+        summary: '高雄市陽明國小的「實在有影」單元從陽光和影子的關係開始，讓孩子記錄不同時間的影子，再用物件和戲偶探索光源、物體與影子的位置。',
+        applications: [
+          ['光與影的探究', '兩人用同一個紙偶和白幕，固定紙偶，只把手電筒從左側移到右側。描下兩次影子的位置，再用箭頭指出光從哪裡照過來。'],
+          ['分工與回應', '輪流照光和描影。換手前，請學生先說出同伴要重做的步驟，再用描圖說明哪個觀察支持自己的想法。教師可從換手對話和兩張描圖檢查。']
+        ],
+        sources: [{label:'教育部永續校園｜高雄市陽明國小「實在有影」', href:'https://ws-proj.moe.edu.tw/001/Upload/568/relfile/13271/9785/8ade7aed-ada4-489b-a7a9-9c51fa3b8128.pdf#page=1'}]
+      },
+      {
+        title: '模型隕石坑變大，哪個條件起了作用？',
+        region: '美國', kind: 'NASA JPL 科學探究｜國小高年級、國中可轉用',
+        summary: 'NASA 噴射推進實驗室用分層材料模擬月面，讓學生觀察物體落下後形成的坑和飛散痕跡，並比較落下高度、角度或物體大小改變時的結果。',
+        applications: [
+          ['公平測試與模型判讀', '從兩個較低的位置把同一顆小球垂直放入淺盤。每次整理盤面，重複試驗並量坑口直徑。請學生說明哪些結論只適用於這個模型和測試範圍。'],
+          ['處理分歧與修訂', '量到不同直徑時，先重述同伴如何找坑的邊緣，再一起訂定量測規則。請學生保留兩次讀值並記下改了哪個步驟、改動理由是什麼。']
+        ],
+        sources: [{label:'NASA JPL Education｜Whip Up a Moon-Like Crater', href:'https://www.jpl.nasa.gov/edu/resources/lesson-plan/whip-up-a-moon-like-crater/'}]
+      }
+    ]
+  },
+  {
     date: '2026-12-21',
     entries: [
       {
