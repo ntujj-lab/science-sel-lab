@@ -17,12 +17,12 @@ window.SEL_WEEKLY_INSIGHTS = [
       {
         title: '模型隕石坑變大，哪個條件起了作用？',
         region: '美國', kind: 'NASA JPL 科學探究｜國小高年級、國中可轉用',
-        summary: 'NASA 噴射推進實驗室用分層材料模擬月面，讓學生觀察物體落下後形成的坑和飛散痕跡，並比較落下高度、角度或物體大小改變時的結果。',
+        summary: 'NASA 的《探索月球》教師指引用分層材料模擬月面，讓學生觀察撞擊坑和飛散痕跡，並分別比較落下高度與撞擊物質量對坑口大小的影響。',
         applications: [
           ['公平測試與模型判讀', '從兩個較低的位置把同一顆小球垂直放入淺盤。每次整理盤面，重複試驗並量坑口直徑。請學生說明哪些結論只適用於這個模型和測試範圍。'],
           ['處理分歧與修訂', '量到不同直徑時，先重述同伴如何找坑的邊緣，再一起訂定量測規則。請學生保留兩次讀值並記下改了哪個步驟、改動理由是什麼。']
         ],
-        sources: [{label:'NASA JPL Education｜Whip Up a Moon-Like Crater', href:'https://www.jpl.nasa.gov/edu/resources/lesson-plan/whip-up-a-moon-like-crater/'}]
+        sources: [{label:'NASA《探索月球》教師指引｜撞擊坑', href:'https://science.nasa.gov/wp-content/uploads/2024/01/exploring-the-moon-teachers-guide.pdf#page=73'}]
       }
     ]
   },
