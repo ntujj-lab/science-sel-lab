@@ -2,6 +2,22 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id:'ucar-globe-cold-front', category:'地球科學', region:'國外',
+    stages:['國中'], language:'英文', kind:'鋒面資料探究與學生學習單',
+    title:'從測站到天氣圖｜冷鋒經過時有哪些線索？', provider:'UCAR Center for Science Education · GLOBE Weather',
+    summary:'GLOBE Weather 第九課讓學生標記多日天氣圖上的氣溫與降雨，追蹤鋒面及氣團如何移動，並用模型解釋冷鋒附近可能出現的降雨。',
+    skills:['自我管理','負責任的決定'], module:'EAR17',
+    steps:[
+      '請小組把兩個時刻的氣溫和風向寫在測站圖上，再圈出同一測站前後變化最大的地方。',
+      '遇到不同看法，先重述對方看到的天氣線索。把「已觀測」與「仍需查證」分欄，再約定下一步查哪一項資訊。',
+      '收回一張有兩項觀測依據的天氣圖，及一份備案卡，查看小組是否寫出查證時間、啟動條件和通知對象。'
+    ],
+    source:'https://scied.ucar.edu/globe-weather-curriculum',
+    file:'https://scied.ucar.edu/sites/default/files/documents/globe_weather_student_activity_sheets_lesson_9.pdf',
+    materials:{title:'原站教師指引',href:'https://scied.ucar.edu/sites/default/files/documents/globe_weather_ls2_teacher_guide.pdf#page=15'},
+    rights:'學生學習單與教師指引由 UCAR Center for Science Education 提供。'
+  },
+  {
     id:'sfi-curious-minds-paper-bridge', category:'理化', region:'國外',
     stages:['國小低年級'], language:'英文', kind:'紙橋設計課堂手冊',
     title:'搭一座紙橋｜哪一種摺法撐得住？', provider:'Science Foundation Ireland · Curious Minds',
