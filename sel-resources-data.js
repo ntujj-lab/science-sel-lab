@@ -2,6 +2,21 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id:'alaska-reach-wind-signs', category:'地球科學', region:'國外',
+    stages:['國小低年級'], language:'英文', kind:'風向觀察教案與學生指引',
+    title:'風看不見｜從布條和風向標找線索', provider:'University of Alaska · REACH',
+    summary:'阿拉斯加大學 REACH 的課程讓幼兒園至一年級學生兩人一組製作風向標，再到戶外觀察風從哪裡吹來。本站建議低年級先從布條的動靜練習觀察。',
+    skills:['社會覺察','人際關係技巧'], module:'EL04',
+    steps:[
+      '用同一位置的布條做兩次等長觀察。請學生用圖記錄布條垂下或飄動，再由教師用備好的風向標示範如何觀察來風方向。',
+      '兩人先約好誰計時、誰記錄。輪換角色時先聽完同伴的觀察，再說明自己是否看到相同情形。',
+      '收回兩次觀察圖。請學生指出一項看見的變化，以及一項因同伴提醒而調整的觀察方法。'
+    ],
+    source:'https://www.alaska.edu/k12reach/pdf-lessons/py1-pdfs/k-1/4_reach_k1_how_do_we_observe_and_measure_weather.pdf#page=1',
+    file:'https://www.alaska.edu/k12reach/pdf-lessons/py1-pdfs/k-1/4_reach_k1_how_do_we_observe_and_measure_weather.pdf',
+    rights:'原始教案與風向標學生指引由阿拉斯加大學 REACH 提供。'
+  },
+  {
     id:'ucar-globe-cold-front', category:'地球科學', region:'國外',
     stages:['國中'], language:'英文', kind:'鋒面資料探究與學生學習單',
     title:'從測站到天氣圖｜冷鋒經過時有哪些線索？', provider:'UCAR Center for Science Education · GLOBE Weather',
