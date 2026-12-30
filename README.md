@@ -18,6 +18,8 @@
 - `sel-resources-data.js` 保存外部教材的分類、來源、適用階段與授權。外部教材併入 `lessons.html#external-resources`，以 AI × SEL 與其他教材分類。只有確認可公開再散布的原檔才放入 `external-sel/`，並在教材頁保留署名、原始檔案連結與授權說明。
 - 每日精選位於 `index.html#daily-feature` 小視窗，集中當日新知、閱讀測驗及活動。以臺北日期的 ISO 格式作日期錨點，歷期內容收在小視窗較後的位置，保留既有日期與連結。`daily.html` 導向首頁。
 
+- `skills/sel-curriculum-integration/` 收錄跨領域「SEL 課程融入生成技能」（含 `SKILL.md`、108 課綱已核實核心素養編碼、各領域天然切入點、適齡矩陣、三級評量規準、10 條護欄檢核、情境案例庫、模板與 `output_schema.json`），供後續共編與教材產製使用。
+
 ## 教材與共編
 
 每一筆填寫 `id`、`title`、`subject`、`status`、`source`、`blocks`。可依需要加 `grade`、`unit`、`track`、`casel`、`worksheet`、`related`、`attachment`。內容區塊可用段落、節標題，或以 `headers` 和 `rows` 表示的表格。教師教案與學生學習單分開。研發狀態及隱私規範見 AGENTS.md。

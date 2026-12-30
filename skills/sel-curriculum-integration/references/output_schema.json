@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SEL Integrated Lesson Schema",
+  "description": "相容於 science-sel-lab 研發網站與跨領域擴充之標準欄位定義",
+  "type": "object",
+  "required": [
+    "id",
+    "subject",
+    "grade",
+    "unit",
+    "track",
+    "title",
+    "status",
+    "duration",
+    "objectives",
+    "activity",
+    "selTiming",
+    "casel",
+    "worksheet",
+    "rubric",
+    "safety"
+  ],
+  "properties": {
+    "id": { "type": "string", "description": "例如 BIO-C01、MATH-M01、SOC-E01" },
+    "subject": { "type": "string", "description": "領域或科目名稱" },
+    "grade": { "type": "string", "description": "E1/E2/E3/J/U 與具體年級" },
+    "unit": { "type": "string", "description": "對應單元名稱（不綁定單一教科書版本）" },
+    "track": {
+      "type": "string",
+      "enum": ["課程法", "融入法－學科內容導向", "融入法－課程活動導向", "關係法", "情境法"]
+    },
+    "title": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["候選", "初擬", "已定稿", "已試教", "修訂中"]
+    },
+    "duration": { "type": "string", "description": "例如 15 分鐘" },
+    "curriculumCodes": { "type": "array", "items": { "type": "string" }, "description": "已核實之 108 課綱編碼" },
+    "coreConcept": { "type": "string", "description": "學科核心概念與連結" },
+    "objectives": { "type": "array", "items": { "type": "string" } },
+    "activity": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "phase": { "type": "string" },
+          "minutes": { "type": "string" },
+          "content": { "type": "string" },
+          "sel": { "type": "string" }
+        }
+      }
+    },
+    "selTiming": { "type": "string", "description": "關鍵融入時機" },
+    "casel": {
+      "type": "object",
+      "properties": {
+        "selfAwareness": { "type": "string" },
+        "selfManagement": { "type": "string" },
+        "socialAwareness": { "type": "string" },
+        "relationshipSkills": { "type": "string" },
+        "responsibleDecisionMaking": { "type": "string" }
+      }
+    },
+    "cases": { "type": "array", "items": { "type": "string" } },
+    "worksheet": { "type": "string", "description": "獨立學生學習單內容（不可含教師解答）" },
+    "rubric": { "type": "array", "items": { "type": "object" } },
+    "safety": { "type": "string", "description": "心理安全、隱私與學科安全提醒" },
+    "theory": { "type": "string" },
+    "sequence": { "type": "string", "description": "前後單元銜接" },
+    "sources": { "type": "array", "items": { "type": "string" } },
+    "attachments": { "type": "array", "items": { "type": "string" } },
+    "revision": { "type": "string", "description": "修訂紀錄與日期" }
+  }
+}
