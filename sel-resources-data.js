@@ -2,6 +2,21 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id:'science-connections-reaction-rate', category:'理化', region:'國外',
+    stages:['高中'], language:'英文', kind:'反應速率探究教案與學生學習單',
+    title:'溫度改變時，反應快慢有什麼差別？', provider:'澳洲 Science Connections',
+    summary:'澳洲十年級課例讓小組在不同水溫下測量發泡錠浮起所需的時間，彙整資料，再討論如何用重複測試及碰撞模型解釋結果。',
+    skills:['人際關係技巧','負責任的決定'], module:'PC32',
+    steps:[
+      '請小組先約定水溫以外要固定的條件與計時起訖。使用等量水及相同規格的發泡錠，將浮起所需時間當成本次比較的指標。',
+      '兩組結果不同時，先重述對方採用的計時規則，再共同檢查加入錠劑與停止計時的時刻，決定怎麼重測。',
+      '收回主張、證據與待查問題。檢查學生是否用實測時間說明趨勢、說出浮起時間能反映的範圍，並記下採用了同伴哪一項提醒。'
+    ],
+    source:'https://scienceconnections.edu.au/teaching-sequences/year-10/fizzing-tablet-chemistry/lesson-4-reaction-rate-effervescent-tablets',
+    materials:{title:'原站學生學習單（Word）',href:'https://scienceconnections.edu.au/sites/default/files/Teaching%20sequences/Y10%20Fizzing/SC_Year%2010%20Chemistry_L4_Reaction%20rate%20investigation%20Resource%20sheet.docx'},
+    rights:'學生學習單與課程簡報由澳洲 Science Connections 提供。'
+  },
+  {
     id:'alaska-reach-wind-signs', category:'地球科學', region:'國外',
     stages:['國小低年級'], language:'英文', kind:'風向觀察教案與學生指引',
     title:'風看不見｜從布條和風向標找線索', provider:'University of Alaska · REACH',
