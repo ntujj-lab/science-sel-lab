@@ -2,6 +2,21 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id:'oregon-state-schoolyard-quadrats', category:'生物', region:'國外',
+    stages:['國中','高中'], language:'英文', kind:'樣方調查教案與學生學習單',
+    title:'校園植物怎麼數？用樣方比較族群密度', provider:'美國奧勒岡州立大學・SMILE',
+    summary:'奧勒岡州立大學以校園草地植物為對象，練習樣方調查與估算族群密度。原教案比較沿樣線取樣與隨機取樣，並討論哪些環境條件可能影響植物分布。適合國中至高中，分區面積加權可作為高中延伸。',
+    skills:['社會覺察','人際關係技巧','負責任的決定'], module:'BIO53',
+    steps:[
+      '國中先讓小組依兩種方式選取等面積的樣方、記錄同種植物的株數，再比較不同位置與選點方式如何影響樣本。',
+      '高中把步道旁與樹蔭下分區，先約定取樣範圍和動線。面對踩踏疑慮時，先重述同伴的擔心，再決定哪些區域能取樣，以及如何標示缺測。',
+      '收回分區表與一條決策紀錄。看學生能否說明取樣範圍如何影響推論，並指出同伴哪一項提醒促成取樣方法的調整。'
+    ],
+    source:'https://smile.oregonstate.edu/lesson/schoolyard-quadrats',
+    file:'https://smile.oregonstate.edu/sites/smile.oregonstate.edu/files/schoolyardquadrats.pdf',
+    rights:'英文教案與學生紀錄表由奧勒岡州立大學 SMILE 提供。'
+  },
+  {
     id:'science-connections-reaction-rate', category:'理化', region:'國外',
     stages:['高中'], language:'英文', kind:'反應速率探究教案與學生學習單',
     title:'溫度改變時，反應快慢有什麼差別？', provider:'澳洲 Science Connections',
