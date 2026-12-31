@@ -36,7 +36,14 @@ const kanghsuanRefs = (window.SEL_KANGHSUAN_CATALOG || []).map(item => ({
   externalSource: item.source, externalFile: item.file,
   blocks: [{type: 'paragraph', text: item.summary}]
 }));
-const records = [...modules, ...strategies, ...supplements, ...kanghsuanRefs];
+const hanlinRefs = (window.SEL_HANLIN_CATALOG || []).map(item => ({
+  id: item.id, title: item.title, stage: item.stage, subject: item.subject,
+  status: '外部參考', externalRef: true, provider: '翰林出版', casel: item.casel,
+  source: '翰林出版《SEL 幸福共好計畫》（僅提供外部連結與摘要，版權歸原出版社所有）',
+  externalSource: item.source, externalFile: item.file,
+  blocks: [{type: 'paragraph', text: item.summary}]
+}));
+const records = [...modules, ...strategies, ...supplements, ...kanghsuanRefs, ...hanlinRefs];
 const filters = document.querySelector('#filters');
 const query = document.querySelector('#query');
 const stage = document.querySelector('#stage');
@@ -279,18 +286,20 @@ function updateResults() {
     const primary = make('optgroup');
     const extra = make('optgroup');
     const external = make('optgroup');
+    const hanlin = make('optgroup');
     primary.label = '研發總表與核心策略';
     extra.label = '歷次補充盤點';
     external.label = '康軒外部參考（版權歸原出版社）';
+    hanlin.label = '翰林外部參考（版權歸原出版社）';
     for (const record of available) {
       const total = lessonCount(record);
       const option = new Option(record.externalRef
         ? `${record.id}　${record.title}（外部連結）`
         : `${record.code || record.id}　${record.title}${record.priority ? '　優先開發　' : ''}（${total}）`, record.id);
       if (!total && !record.externalRef) option.dataset.empty = '';
-      (record.externalRef ? external : record.supplemental ? extra : primary).append(option);
+      (record.externalRef ? (record.provider === '翰林出版' ? hanlin : external) : record.supplemental ? extra : primary).append(option);
     }
-    for (const group of [primary, extra, external]) if (group.children.length) material.append(group);
+    for (const group of [primary, extra, external, hanlin]) if (group.children.length) material.append(group);
   }
   material.disabled = material.options.length === 1;
   materialField.hidden = material.disabled;

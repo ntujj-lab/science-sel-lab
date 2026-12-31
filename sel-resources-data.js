@@ -460,6 +460,56 @@ window.SEL_EXTERNAL_RESOURCES = [
     source: 'https://sel.knsh.com.tw/',
     file: 'https://sel.knsh.com.tw/download/sel_tool/05-115(%E4%B8%80)SEL%E6%B5%B7%E5%A0%B1%E4%BA%8C_%E6%83%85%E7%B7%92%E5%9B%9B%E8%B1%A1%E9%99%90.pdf',
     rights: '原檔由康軒文教網站提供，版權歸原出版社所有；本站僅提供外部連結與摘要。'
+  },
+  {
+    id: 'hanlin-sel-portal', category: '教師資源', region: '臺灣', stages: ['國小低年級', '國小中年級', '國小高年級', '國中'], language: '中文', kind: '跨領域教材索引入口（2,651 筆）',
+    title: '翰林 SEL 幸福共好計畫：國小／國中各科教材索引與檢索', provider: '翰林出版 · SEL 幸福共好計畫',
+    summary: '提供 114 下–115 上國小 9 科與國中 12 科共 2,651 筆對應索引（含教材、影片、學習單、教案、教學 PPT 與彈性課程計畫），皆標註 CASEL 五大核心能力。',
+    skills: ['自我覺察', '自我管理', '社會覺察', '人際關係技巧', '負責任的決定'],
+    steps: ['至翰林 SEL 課程查詢頁依學年度、學制、科目、冊次與 CASEL 能力篩選資源。', '先核對課綱與學生準備度，再搭配本專案教案模板與護欄自檢。', '引用或使用時請保留原出版社來源標示。'],
+    source: 'https://sel.hle.com.tw/course.html',
+    file: 'https://sel.hle.com.tw/',
+    rights: '原檔與索引資料由翰林出版網站提供，版權歸原出版社所有；本站僅提供外部連結與摘要。'
+  },
+  {
+    id: 'hanlin-science-life-plans', category: '通用活動', region: '臺灣', stages: ['國小低年級', '國小中年級'], language: '中文', kind: '國小自然／生活 SEL 教案',
+    title: '翰林國小自然（磁鐵／風與空氣）與生活課程 SEL 教案集', provider: '翰林出版 · SEL 幸福共好計畫',
+    summary: '收錄國小三年級上學期自然科《磁鐵好好玩》、《風與空氣》兩份 SEL 教案，以及低年級生活課程節慶與新學校適應等 7 份 SEL 教案。',
+    skills: ['自我覺察', '自我管理', '社會覺察', '人際關係技巧'],
+    steps: ['低年級可先用〈我的新學校〉與節慶教案建立情緒詞彙與安全感。', '中年級自然科可對照《磁鐵好好玩》《風與空氣》觀察實驗合作與紀錄核對。', '請保留學生自願分享與不評判情緒的評量原則。'],
+    source: 'https://sel.hle.com.tw/course.html',
+    file: 'https://sel.hle.com.tw/course.html',
+    rights: '原檔由翰林出版網站提供，版權歸原出版社所有；本站僅提供外部連結與摘要。'
+  },
+  {
+    id: 'hanlin-jh-global-change', category: '地球科學', region: '臺灣', stages: ['國中'], language: '中文', kind: '彈性課程計畫・教案・學習單包',
+    title: '國中自然《全球變遷的未來式》（2 上–3 下，4 冊課程包）', provider: '翰林出版 · SEL 幸福共好計畫',
+    summary: '涵蓋八年級上／下與九年級上／下共 4 冊彈性課程 RAR 工具包，內含彈性課程計畫、教案與學習單，可連結環境風險、多方視角與負責任的決策。',
+    skills: ['社會覺察', '人際關係技巧', '負責任的決定'],
+    steps: ['依年段與學期挑選對應冊次課程包，結合地科與理化探究議題。', '設計討論時明確區分可驗證的科學證據與價值選擇。', '避免製造生態焦慮，聚焦可採取的務實行動。'],
+    source: 'https://sel.hle.com.tw/course.html',
+    file: 'https://sel.hle.com.tw/course.html',
+    rights: '原檔由翰林出版網站提供，版權歸原出版社所有；本站僅提供外部連結與摘要。'
+  },
+  {
+    id: 'hanlin-classmanage-toolkits', category: '通用活動', region: '臺灣', stages: ['國小低年級', '國小中年級', '國小高年級', '國中'], language: '中文', kind: '班級經營 PDF 工具包（9 份）',
+    title: '翰林 SEL 班級經營工具包：情緒卡、大富翁、賓果與獎勵卡', provider: '翰林出版 · SEL 幸福共好計畫',
+    summary: '收錄國小／國中版《SEL 情緒卡》、《情緒領航員大富翁》、《賓果你和我》、國中英語《SEL 可以這樣教／情境主題包》、《班級獎勵卡》、《好事多 MORE》與《節慶班報模板》。',
+    skills: ['自我覺察', '自我管理', '人際關係技巧'],
+    steps: ['將情緒卡搭配 G01 課前情緒報到，降低學生找不到情緒詞彙的門檻。', '大富翁與賓果適合用於開學暖身、社團或彈性學習時間建立團隊默契。', '班報與獎勵卡著重於正向行為肯定，避免變成情緒排名工具。'],
+    source: 'https://sel.hle.com.tw/#classmanage',
+    file: 'https://sel.hle.com.tw/#classmanage',
+    rights: '原檔由翰林出版網站提供，版權歸原出版社所有；本站僅提供外部連結與摘要。'
+  },
+  {
+    id: 'hanlin-teacher-stories', category: '教師資源', region: '臺灣', stages: ['國小低年級', '國小中年級', '國小高年級', '國中'], language: '中文', kind: '教師實踐故事與影音（5 篇）',
+    title: '翰林 SEL 教師故事：現場實踐經驗與影音對談', provider: '翰林出版 · SEL 幸福共好計畫',
+    summary: '邀請國小與國中教育現場教師與親師講師（賴婉甄、蔡思怡、黃慧瑜、KK 笑、趙逸帆）分享課堂與班級經營的 SEL 真實經驗，並整合耕心學院、芯福里、翻轉教育共享資源。',
+    skills: ['自我覺察', '自我管理', '社會覺察', '人際關係技巧', '負責任的決定'],
+    steps: ['可作為教師共備社群或研習的暖身短文與影片討論素材。', '從前線教師的真實卡點反思自己課堂中可立即試行的小步驟。'],
+    source: 'https://sel.hle.com.tw/#stories',
+    file: 'https://sel.hle.com.tw/#resources',
+    rights: '文章與影音由翰林出版及各合作夥伴提供，版權歸原單位所有；本站僅提供外部連結與摘要。'
   }
 ];
 
@@ -592,4 +642,30 @@ window.SEL_KANGHSUAN_CATALOG = [
     source: 'https://sel.knsh.com.tw/',
     file: 'https://sel.knsh.com.tw/download/plans/02/08_114%E5%9C%8B%E4%B8%AD%E7%B6%9C%E5%90%881-6%E5%86%8A%E5%AE%B6%E6%94%BFSEL%E6%95%99%E5%AE%A4_%E5%85%A8.pdf'
   }
+];
+
+// 依年級／學習階段與科目對照之翰林 SEL 外部參考教材（併入 lessons.html 查找教材選單；僅連結至官方網站）
+window.SEL_HANLIN_CATALOG = [
+  { id: 'HL-01', stage: '國小低年級', subject: '生活', title: '1下 母親節(感恩的心)（教案）', summary: '114下｜翰林國小生活｜CH4 P82~85 — 從母親節活動出發，引導學生認識節慶的故事由來與文化意義，並透過延伸活動深化學習。', casel: ['自我覺察', '社會覺察', '人際關係技巧', '負責任的決定'], source: 'https://sel.hle.com.tw/course.html', file: 'https://website.hle.com.tw/market/el/sel/114下生活-母親節(感恩的心)教案.doc' },
+  { id: 'HL-02', stage: '國小低年級', subject: '生活', title: '1下 端午節(仲夏的盛典)（教案）', summary: '114下｜翰林國小生活｜CH6 P116~121 — 從端午節活動出發，引導學生認識節慶的故事由來與文化意義，並透過延伸活動深化學習。', casel: ['自我覺察', '社會覺察', '負責任的決定'], source: 'https://sel.hle.com.tw/course.html', file: 'https://website.hle.com.tw/market/el/sel/114下生活-端午節(仲夏的盛典)教案.doc' },
+  { id: 'HL-03', stage: '國小低年級', subject: '生活', title: '1下 端午節(守護神VS幸運蛋)（教案）', summary: '114下｜翰林國小生活｜CH6 P116~121 — 從端午節活動出發，引導學生認識節慶的故事由來與文化意義，並透過延伸活動深化學習。', casel: ['自我覺察', '自我管理', '社會覺察'], source: 'https://sel.hle.com.tw/course.html', file: 'https://website.hle.com.tw/market/el/sel/114下生活-端午節(守護神VS幸運蛋)教案.doc' },
+  { id: 'HL-04', stage: '國小低年級', subject: '生活', title: '1上 農曆新年(炮竹一聲除舊歲)（教案）', summary: '115上｜翰林國小生活｜CH1 P114~137 — 從新年活動出發，引導學生認識節慶的故事由來與文化意義，並透過延伸活動深化學習。', casel: ['自我覺察', '社會覺察', '人際關係技巧'], source: 'https://sel.hle.com.tw/course.html', file: 'https://website.hle.com.tw/market/el/sel/115上生活-農曆新年(炮竹一聲除舊歲)教案.doc' },
+  { id: 'HL-05', stage: '國小低年級', subject: '生活', title: '2上 聖誕節(聖誕狂歡會)（教案）', summary: '115上｜翰林國小生活｜CH6 P122~131 — 從聖誕節活動出發，引導學生認識節慶的故事由來與文化意義，並透過延伸活動深化學習。', casel: ['自我覺察', '社會覺察'], source: 'https://sel.hle.com.tw/course.html', file: 'https://website.hle.com.tw/market/el/sel/115上生活-聖誕節(聖誕狂歡會)教案.doc' },
+  { id: 'HL-06', stage: '國小低年級', subject: '生活', title: '2上 聖誕節(熱鬧的聖誕)（教案）', summary: '115上｜翰林國小生活｜CH6 P122~131 — 從聖誕節活動出發，引導學生認識節慶的故事由來與文化意義，並透過延伸活動深化學習。', casel: ['自我覺察', '自我管理', '社會覺察', '負責任的決定'], source: 'https://sel.hle.com.tw/course.html', file: 'https://website.hle.com.tw/market/el/sel/115上生活-聖誕節(熱鬧的聖誕)教案.doc' },
+  { id: 'HL-07', stage: '國小低年級', subject: '生活', title: '1上 我的新學校SEL教案（教案）', summary: '115上｜翰林國小生活｜CH1我的新學校 — 透過新生活適應與交友活動，引導學生覺察情緒、管理挫折，培養同理、傾聽與溝通能力，並學習建立正向人際關係及做出負責任的決定。', casel: ['自我覺察', '自我管理', '社會覺察', '人際關係技巧'], source: 'https://sel.hle.com.tw/course.html', file: 'https://website.hle.com.tw/market/el/sel/國小生活一上2-1%20新生活新朋友_SEL教案.doc' },
+  { id: 'HL-08', stage: '國小中年級', subject: '自然', title: '3上 磁鐵好好玩SEL教案（教案）', summary: '115上｜翰林國小自然｜CH2磁鐵好好玩 — 透過合作探究與實作，培養學生自我覺察與情緒管理能力，並在分工合作、溝通討論中學習尊重他人及共同解決問題。', casel: ['自我覺察', '自我管理', '人際關係技巧', '負責任的決定'], source: 'https://sel.hle.com.tw/course.html', file: 'https://website.hle.com.tw/market/el/sel/國小自然3上2-1磁鐵探究活動_SEL教案.doc' },
+  { id: 'HL-09', stage: '國小中年級', subject: '自然', title: '3上 風與空氣SEL教案（教案）', summary: '115上｜翰林國小自然｜CH3風與空氣 — 透過實驗探究與合作學習，引導學生覺察學習情緒、調整挫折與行為，並培養傾聽溝通、團隊合作及負責任決策能力。', casel: ['自我覺察', '自我管理', '人際關係技巧', '負責任的決定'], source: 'https://sel.hle.com.tw/course.html', file: 'https://website.hle.com.tw/market/el/sel/國小自然3上3-1風力風向計製作探究_SEL教案.doc' },
+  { id: 'HL-10', stage: '國中八年級', subject: '理化', title: '2上 全球變遷的未來式（彈性課程包：計畫／教案／學習單）', summary: '115上｜翰林國中自然｜全冊 — 彈性課程計畫、教案、學習單融入2上課程內容，結合閱讀素養&社會情緒學習SEL-人際技巧指標，閱讀科普文章的同時，也能提升學科、閱讀能力與社會情緒學習', casel: ['人際關係技巧'], source: 'https://sel.hle.com.tw/course.html', file: 'https://website.hle.com.tw/market/jr/sel/2上自然SCIENCE閱讀融入SEL.rar' },
+  { id: 'HL-11', stage: '國中八年級', subject: '理化', title: '2下 全球變遷的未來式（彈性課程包：計畫／教案／學習單）', summary: '114下｜翰林國中自然｜全冊 — 彈性課程計畫、教案、學習單融入2下課程內容，結合閱讀素養&社會情緒學習SEL-人際技巧指標，閱讀科普文章的同時，也能提升學科、閱讀能力與社會情緒學習', casel: ['人際關係技巧'], source: 'https://sel.hle.com.tw/course.html', file: 'https://website.hle.com.tw/market/jr/sel/2下自然SCIENCE閱讀融入SEL.rar' },
+  { id: 'HL-12', stage: '國中九年級', subject: '地球科學', title: '3上 全球變遷的未來式（彈性課程包：計畫／教案／學習單）', summary: '115上｜翰林國中自然｜全冊 — 彈性課程計畫、教案、學習單融入3上課程內容，結合閱讀素養&社會情緒學習SEL-人際技巧指標，閱讀科普文章的同時，也能提升學科、閱讀能力與社會情緒學習', casel: ['人際關係技巧'], source: 'https://sel.hle.com.tw/course.html', file: 'https://website.hle.com.tw/market/jr/sel/3上自然SCIENCE閱讀融入SEL.rar' },
+  { id: 'HL-13', stage: '國中九年級', subject: '地球科學', title: '3下 全球變遷的未來式（彈性課程包：計畫／教案／學習單）', summary: '114下｜翰林國中自然｜全冊 — 彈性課程計畫、教案、學習單融入3下課程內容，結合閱讀素養&社會情緒學習SEL-人際技巧指標，閱讀科普文章的同時，也能提升學科、閱讀能力與社會情緒學習', casel: ['人際關係技巧'], source: 'https://sel.hle.com.tw/course.html', file: 'https://website.hle.com.tw/market/jr/sel/3下自然SCIENCE閱讀融入SEL.rar' },
+  { id: 'HL-CM-01', stage: '國小高年級', subject: '通用活動', title: '班級經營工具：SEL 情緒卡', summary: '結合 SEL 概念，收錄 16 種心情語詞，搭配簡潔解釋與可愛插圖，引導孩子練習情緒覺察，豐富自我表達與寫作詞彙量。', casel: ['自我覺察', '自我管理', '人際關係技巧'], source: 'https://sel.hle.com.tw/#classmanage', file: 'https://website.hle.com.tw/sel/班級經營/國小/翰林國小-SEL情緒卡new.pdf' },
+  { id: 'HL-CM-02', stage: '國中七年級', subject: '通用活動', title: '班級經營工具：情緒領航員大富翁', summary: '結合大富翁、快閃王與故事書三種玩法，透過地圖與情緒卡的教具，帶領學生認識 SEL 五大核心能力，練習覺察情緒與強化專注力 。', casel: ['自我覺察', '自我管理', '人際關係技巧'], source: 'https://sel.hle.com.tw/#classmanage', file: 'https://website.hle.com.tw/sel/班級經營/國中/翰林國中-情緒領航員-大富翁.pdf' },
+  { id: 'HL-CM-03', stage: '國中七年級', subject: '通用活動', title: '班級經營工具：賓果你和我', summary: '提供九宮格賓果單，可客製化題目，例如星座、MBTI，讓學生尋找特質相同的同學互動，協助新班級學生快速認識彼此 。', casel: ['自我覺察', '自我管理', '人際關係技巧'], source: 'https://sel.hle.com.tw/#classmanage', file: 'https://website.hle.com.tw/sel/班級經營/國中/翰林國中-賓果你和我.pdf' },
+  { id: 'HL-CM-04', stage: '國中七年級', subject: '通用活動', title: '班級經營工具：SEL 情緒卡', summary: '提供多種情緒表情卡牌，涵蓋中英文情緒名稱，並設有空白處讓學生發揮，可配合國中綜合活動課程進行情緒輔導 。', casel: ['自我覺察', '自我管理', '人際關係技巧'], source: 'https://sel.hle.com.tw/#classmanage', file: 'https://website.hle.com.tw/sel/班級經營/國中/翰林國中-SEL情緒卡.pdf' },
+  { id: 'HL-CM-05', stage: '國中七年級', subject: '通用活動', title: '班級經營工具：SEL可以這樣教', summary: '想讓課堂更有溫度？集結教學專文，精選七至九年級SEL融入英語教案與學習單，內容結合課文與情緒素養，幫助學生探索自我、建立同理心。', casel: ['自我覺察', '自我管理', '人際關係技巧'], source: 'https://sel.hle.com.tw/#classmanage', file: 'https://website.hle.com.tw/sel/班級經營/國中/國中英語-SEL可以這樣教.pdf' },
+  { id: 'HL-CM-06', stage: '國中七年級', subject: '通用活動', title: '班級經營工具：SEL情境主題包', summary: '輕鬆培養情緒力的教學神器！提供雙語彈性教案、RULER情緒調節策略，並附50張情境卡牌，透過遊戲與學習單引導學生自我覺察與認識情緒。', casel: ['自我覺察', '自我管理', '人際關係技巧'], source: 'https://sel.hle.com.tw/#classmanage', file: 'https://website.hle.com.tw/sel/班級經營/國中/國中英語-SEL情境主題包.pdf' },
+  { id: 'HL-CM-07', stage: '國中七年級', subject: '通用活動', title: '班級經營工具：班級獎勵卡', summary: '用一張獎勵卡，為孩子的好表現加分！精選多種趣味特權，讓班級經營更有趣，也讓孩子感受努力被看見的成就感。', casel: ['自我覺察', '自我管理', '人際關係技巧'], source: 'https://sel.hle.com.tw/#classmanage', file: 'https://website.hle.com.tw/sel/班級經營/共通/翰林班級獎勵卡說明文.pdf' },
+  { id: 'HL-CM-08', stage: '國中七年級', subject: '通用活動', title: '班級經營工具：好事多 MORE', summary: '鼓勵學生記錄自己或同學的進步、善行等日常「好事」，藉此開啟 SEL 幸福雷達，學會發掘生活中的美與傳遞愛 。', casel: ['自我覺察', '自我管理', '人際關係技巧'], source: 'https://sel.hle.com.tw/#classmanage', file: 'https://website.hle.com.tw/sel/班級經營/共通/翰林全科-好事多More-new.pdf' },
+  { id: 'HL-CM-09', stage: '國中七年級', subject: '通用活動', title: '班級經營工具：節慶班報模板', summary: '結合SEL精神，提供多款節慶主題海報，靈活編輯、豐富主題、即取即用 ，節省備課時間並紀錄班級的溫暖時光 。', casel: ['自我覺察', '自我管理', '人際關係技巧'], source: 'https://sel.hle.com.tw/#classmanage', file: 'https://website.hle.com.tw/sel/班級經營/共通/翰林全科-班報-new.pdf' }
 ];
