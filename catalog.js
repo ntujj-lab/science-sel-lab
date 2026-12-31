@@ -29,7 +29,14 @@ const strategies = curriculum.strategies.map(row => ({
   blocks: ['具體運用方式', '適合單元', 'CASEL能力'].map(key => ({type: 'paragraph', text: `${key}　${row[key]}`}))
 }));
 const supplements = original.filter(record => !masterIds.has(record.id)).map(record => ({...record, supplemental: true}));
-const records = [...modules, ...strategies, ...supplements];
+const kanghsuanRefs = (window.SEL_KANGHSUAN_CATALOG || []).map(item => ({
+  id: item.id, title: item.title, stage: item.stage, subject: item.subject,
+  status: '外部參考', externalRef: true, casel: item.casel,
+  source: '康軒文教 SEL 教學資源網（僅提供外部連結與摘要，版權歸原出版社所有）',
+  externalSource: item.source, externalFile: item.file,
+  blocks: [{type: 'paragraph', text: item.summary}]
+}));
+const records = [...modules, ...strategies, ...supplements, ...kanghsuanRefs];
 const filters = document.querySelector('#filters');
 const query = document.querySelector('#query');
 const stage = document.querySelector('#stage');
@@ -195,6 +202,8 @@ function renderEntry(record) {
   navigation.setAttribute('aria-label', `${record.id} 教材連結`);
   navigation.append(link('此教材的連結', `#material-${record.id}`));
   if (record.related) navigation.append(link('查看對應教案', `#material-${record.related}`));
+  if (record.externalSource) navigation.append(link('康軒來源頁', record.externalSource));
+  if (record.externalFile) navigation.append(link('來源網站 PDF', record.externalFile));
   item.append(navigation);
   if (record.supplemental && record.status === '候選') {
     item.append(make('p', '適用年段待確認。此筆為供備課參考的候選活動。'));
@@ -251,7 +260,7 @@ function appendPage() {
 
 function updateSubjects() {
   const previous = subject.value;
-  const available = stage.value ? [...new Set(modules.filter(record => record.stage === stage.value).map(record => record.subject))] : [];
+  const available = stage.value ? [...new Set(records.filter(record => record.stage === stage.value).map(record => record.subject))] : [];
   subject.replaceChildren(new Option('選擇學科', ''));
   for (const name of available) subject.add(new Option(name, name));
   if (available.includes(previous)) subject.value = previous;
@@ -269,15 +278,19 @@ function updateResults() {
   if (subject.value) {
     const primary = make('optgroup');
     const extra = make('optgroup');
+    const external = make('optgroup');
     primary.label = '研發總表與核心策略';
     extra.label = '歷次補充盤點';
+    external.label = '康軒外部參考（版權歸原出版社）';
     for (const record of available) {
       const total = lessonCount(record);
-      const option = new Option(`${record.code || record.id}　${record.title}${record.priority ? '　優先開發　' : ''}（${total}）`, record.id);
-      if (!total) option.dataset.empty = '';
-      (record.supplemental ? extra : primary).append(option);
+      const option = new Option(record.externalRef
+        ? `${record.id}　${record.title}（外部連結）`
+        : `${record.code || record.id}　${record.title}${record.priority ? '　優先開發　' : ''}（${total}）`, record.id);
+      if (!total && !record.externalRef) option.dataset.empty = '';
+      (record.externalRef ? external : record.supplemental ? extra : primary).append(option);
     }
-    for (const group of [primary, extra]) if (group.children.length) material.append(group);
+    for (const group of [primary, extra, external]) if (group.children.length) material.append(group);
   }
   material.disabled = material.options.length === 1;
   materialField.hidden = material.disabled;

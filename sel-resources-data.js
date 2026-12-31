@@ -462,3 +462,134 @@ window.SEL_EXTERNAL_RESOURCES = [
     rights: '原檔由康軒文教網站提供，版權歸原出版社所有；本站僅提供外部連結與摘要。'
   }
 ];
+
+
+// 依年級／學習階段與科目對照之康軒 SEL 外部參考教材（併入 lessons.html 查找教材選單；僅連結至官方網站）
+window.SEL_KANGHSUAN_CATALOG = [
+  {
+    id: 'KH-EL-01', stage: '國小低年級', subject: '生活', title: '從生活出發，練就心能力（康軒專文）',
+    summary: '聚焦國小低年級生活課程中的情緒表達、人際互動與環境關懷實踐。',
+    casel: ['自我覺察', '自我管理', '負責任的決定'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/sel_article/13_%E5%BE%9E%E7%94%9F%E6%B4%BB%E5%87%BA%E7%99%BC%EF%BC%8C%E7%B7%B4%E5%B0%B1%E5%BF%83%E8%83%BD%E5%8A%9B.pdf'
+  },
+  {
+    id: 'KH-EL-02', stage: '國小低年級', subject: '國語文', title: '以 SEL 活化低年級語文教學（沈佳霓）',
+    summary: '將基礎情緒辨識與正向互動自然融入低年級國語課堂活動。',
+    casel: ['自我覺察', '社會覺察', '人際關係技巧'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/sel_article/25_%E4%BB%A5SEL%E6%B4%BB%E5%8C%96%E4%BD%8E%E5%B9%B4%E7%B4%9A%E8%AA%9E%E6%96%87%E6%95%99%E5%AD%B8(%E6%B2%88%E4%BD%B3%E9%9C%93).pdf'
+  },
+  {
+    id: 'KH-EL-03', stage: '國小低年級', subject: '彈性課程', title: '彈性學習課程 SEL 主題教案（低年級／謝春貞）',
+    summary: '專為國小低年級設計的彈性學習課程 SEL 完整主題教案。',
+    casel: ['自我覺察', '自我管理', '人際關係技巧'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/01/02.%E5%BD%88%E6%80%A7%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%20SEL%E4%B8%BB%E9%A1%8C%E6%95%99%E6%A1%88(%E4%BD%8E%E5%B9%B4%E7%B4%9A_%E8%AC%9D%E6%98%A5%E8%B2%9E).pdf'
+  },
+  {
+    id: 'KH-EM-01', stage: '國小中年級', subject: '國語文', title: '國小國語 3 上第 05 課 SEL 教案（含學習單）',
+    summary: '搭配三年級上學期國語文本之 SEL 融入教案與學生學習單。',
+    casel: ['自我覺察', '社會覺察', '人際關係技巧'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/01/05.%E5%9C%8B%E5%B0%8F%E5%9C%8B%E8%AA%9E3%E4%B8%8ASEL%E6%95%99%E6%A1%88(%E5%90%AB%E5%AD%B8%E7%BF%92%E5%96%AE)_%E7%AC%AC05%E8%AA%B2_(%E6%95%99).pdf'
+  },
+  {
+    id: 'KH-EM-02', stage: '國小中年級', subject: '社會', title: '國小社會 3 上學習單：1-1 情緒卡提問表格',
+    summary: '運用情緒卡提問表格引導三年級學生覺察情境與他人感受。',
+    casel: ['自我覺察', '社會覺察'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/01/06.%E5%9C%8B%E5%B0%8F%E7%A4%BE%E6%9C%833%E4%B8%8A%E5%AD%B8%E7%BF%92%E5%96%AE_1-1_%E6%83%85%E7%B7%92%E5%8D%A1%E6%8F%90%E5%95%8F%E8%A1%A8%E6%A0%BC(%E6%95%99).pdf'
+  },
+  {
+    id: 'KH-EM-03', stage: '國小中年級', subject: '彈性課程', title: '彈性學習課程 SEL 主題教案（中年級／賴玉敏）',
+    summary: '專為國小中年級設計的彈性學習課程 SEL 完整主題教案。',
+    casel: ['自我覺察', '自我管理', '人際關係技巧'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/01/03.%E5%BD%88%E6%80%A7%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%20SEL%E4%B8%BB%E9%A1%8C%E6%95%99%E6%A1%88(%E4%B8%AD%E5%B9%B4%E7%B4%9A_%E8%B3%B4%E7%8E%89%E6%95%8F).pdf'
+  },
+  {
+    id: 'KH-EU-01', stage: '國小高年級', subject: '彈性課程', title: '彈性學習課程 SEL 主題教案（高年級／邱怡雯）',
+    summary: '專為國小高年級設計的彈性學習課程 SEL 完整主題教案。',
+    casel: ['自我覺察', '自我管理', '負責任的決定'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/01/04.%E5%BD%88%E6%80%A7%E5%AD%B8%E7%BF%92%E8%AA%B2%E7%A8%8B%20SEL%E4%B8%BB%E9%A1%8C%E6%95%99%E6%A1%88(%E9%AB%98%E5%B9%B4%E7%B4%9A_%E9%82%B1%E6%80%A1%E9%9B%AF).pdf'
+  },
+  {
+    id: 'KH-EU-02', stage: '國小高年級', subject: '藝術', title: '國小藝術領域 SEL 融入教案（共通）',
+    summary: '結合藝術創作與欣賞歷程，支持情緒表達與多元觀點理解。',
+    casel: ['自我覺察', '社會覺察', '人際關係技巧'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/01/07.%E5%9C%8B%E5%B0%8F%E8%97%9D%E8%A1%93%E9%A0%98%E5%9F%9FSEL%E8%9E%8D%E5%85%A5%E6%95%99%E6%A1%88-%E5%85%B1%E9%80%9A.pdf'
+  },
+  {
+    id: 'KH-EU-03', stage: '國小高年級', subject: '英語文', title: '國小英語 SEL 繪本百寶箱教案',
+    summary: '以英語繪本故事搭配 SEL 提問與互動練習。',
+    casel: ['自我覺察', '社會覺察', '人際關係技巧'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/01/08.%E5%9C%8B%E5%B0%8F%E8%8B%B1%E8%AA%9ESEL%E7%B9%AA%E6%9C%AC%E7%99%BE%E5%AF%B6%E7%AE%B1%E6%95%99%E6%A1%88.pdf'
+  },
+  {
+    id: 'KH-J7-01', stage: '國中七年級', subject: '綜合活動', title: '國中綜合 1–6 冊：童軍 SEL 教室（全）',
+    summary: '涵蓋國中童軍課程之團隊合作、小隊公約與責任實踐 SEL 教案別冊（跨 7–9 年級可選用）。',
+    casel: ['自我管理', '人際關係技巧', '負責任的決定'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/02/07_114%E5%9C%8B%E4%B8%AD%E7%B6%9C%E5%90%881-6%E5%86%8A%E7%AB%A5%E8%BB%8DSEL%E6%95%99%E5%AE%A4_%E5%85%A8.pdf'
+  },
+  {
+    id: 'KH-J7-02', stage: '國中七年級', subject: '藝術', title: '國中藝術 1–6 冊視覺：視情緒‧畫心聲（全）',
+    summary: '透過視覺藝術創作歷程覺察與表達情緒（跨 7–9 年級可選用）。',
+    casel: ['自我覺察', '社會覺察'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/02/01_114%E5%9C%8B%E4%B8%AD%E8%97%9D%E8%A1%931-6%E5%86%8A%E8%A6%96%E8%A6%BA%EF%BC%9A%E8%A6%96%E6%83%85%E7%B7%92%E2%80%A7%E7%95%AB%E5%BF%83%E8%81%B2_%E5%85%A8.pdf'
+  },
+  {
+    id: 'KH-J7-03', stage: '國中七年級', subject: '健康與體育', title: '國中健體 1–6 冊：健體樂活誌 3（全）',
+    summary: '結合身心健康、身體訊號與人際互動之健體別冊（跨 7–9 年級可選用）。',
+    casel: ['自我覺察', '自我管理', '人際關係技巧'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/02/04_114%E5%9C%8B%E4%B8%AD%E5%81%A5%E9%AB%941-6%E5%86%8A%E5%81%A5%E9%AB%94%E6%A8%82%E6%B4%BB%E8%AA%8C3_%E5%85%A8.pdf'
+  },
+  {
+    id: 'KH-J8-01', stage: '國中八年級', subject: '綜合活動', title: '國中綜合 2 上／3 上輔導：情緒壓力大解謎活動別冊',
+    summary: '聚焦國中生常見情緒辨識、壓力因應與自我調節策略活動（亦適用九年級）。',
+    casel: ['自我覺察', '自我管理'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/02/12_114%E5%9C%8B%E4%B8%AD%E7%B6%9C%E5%90%882%E4%B8%8A%E5%92%8C3%E4%B8%8A%E8%BC%94%E5%B0%8E%EF%BC%9A%E6%83%85%E7%B7%92%E5%A3%93%E5%8A%9B%E5%A4%A7%E8%A7%A3%E8%AC%8E%E6%B4%BB%E5%8B%95%E5%88%A5%E5%86%8A_%E5%85%A8.pdf'
+  },
+  {
+    id: 'KH-J8-02', stage: '國中八年級', subject: '綜合活動', title: '國中綜合 2 下輔導：性別新「視」界活動教案',
+    summary: '結合性別平等與尊重多元差異之八年級輔導活動教案集結冊。',
+    casel: ['社會覺察', '人際關係技巧', '負責任的決定'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/02/11_114%E5%9C%8B%E4%B8%AD%E7%B6%9C%E5%90%882%E4%B8%8B%E8%BC%94%E5%B0%8E%EF%BC%9A%E6%80%A7%E5%88%A5%E5%B9%B3%E7%AD%89%E6%B4%BB%E5%8B%95%E6%95%99%E6%A1%88%E9%9B%86%E7%B5%90%E5%86%8A_5-1_%E6%80%A7%E5%88%A5%E6%96%B0%E3%80%8C%E8%A6%96%E3%80%8D%E7%95%8C.pdf'
+  },
+  {
+    id: 'KH-J8-03', stage: '國中八年級', subject: '藝術', title: '國中藝術 1–6 冊表演：藝想劇場：情緒上場（全）',
+    summary: '以表演藝術角色詮釋與同理演練培養情緒覺察與溝通（跨 7–9 年級可選用）。',
+    casel: ['自我覺察', '社會覺察', '人際關係技巧'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/02/03_114%E5%9C%8B%E4%B8%AD%E8%97%9D%E8%A1%931-6%E5%86%8A%E8%A1%A8%E6%BC%94%EF%BC%9A%E8%97%9D%E6%83%B3%E5%8A%87%E5%A0%B4%EF%BC%9A%E6%83%85%E7%B7%92%E4%B8%8A%E5%A0%B4_%E5%85%A8.pdf'
+  },
+  {
+    id: 'KH-J9-01', stage: '國中九年級', subject: '綜合活動', title: '國中綜合 1–6 冊：輔導 SEL 教室（全）',
+    summary: '彙整國中輔導課程之情緒覺察、生涯與人際互動 SEL 活動別冊（跨 7–9 年級可選用）。',
+    casel: ['自我覺察', '自我管理', '社會覺察', '人際關係技巧'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/02/09_114%E5%9C%8B%E4%B8%AD%E7%B6%9C%E5%90%881-6%E5%86%8A%E8%BC%94%E5%B0%8ESEL%E6%95%99%E5%AE%A4_%E5%85%A8.pdf'
+  },
+  {
+    id: 'KH-J9-02', stage: '國中九年級', subject: '地球科學', title: '以馬太鞍溪堰塞湖事件模擬防災會議',
+    summary: '原檔為地理融入防災會議案例，可銜接地科河流地形、降雨與災害風險溝通。',
+    casel: ['自我覺察', '自我管理', '社會覺察', '負責任的決定'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/sel_article/05_%E4%B8%80%E9%80%B1%E4%B8%80%E5%A0%82%E4%B9%9F%E8%83%BD%E6%9C%89%E6%84%9F%EF%BC%81.pdf#page=3'
+  },
+  {
+    id: 'KH-J9-03', stage: '國中九年級', subject: '綜合活動', title: '國中綜合 1–6 冊：家政 SEL 教室（全）',
+    summary: '結合生活管理、家庭互動與永續實踐之家政 SEL 活動別冊（跨 7–9 年級可選用）。',
+    casel: ['自我管理', '人際關係技巧', '負責任的決定'],
+    source: 'https://sel.knsh.com.tw/',
+    file: 'https://sel.knsh.com.tw/download/plans/02/08_114%E5%9C%8B%E4%B8%AD%E7%B6%9C%E5%90%881-6%E5%86%8A%E5%AE%B6%E6%94%BFSEL%E6%95%99%E5%AE%A4_%E5%85%A8.pdf'
+  }
+];
