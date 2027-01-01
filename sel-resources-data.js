@@ -2,6 +2,21 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id:'nasa-jpl-paper-rotor', category:'理化', region:'國外',
+    stages:['國小中年級','國小高年級','國中'], language:'英文', kind:'工程探究教案與紙型學習單',
+    title:'紙直升機的試飛｜用重測找下一個調整', provider:'NASA 噴射推進實驗室（JPL）教育資源',
+    summary:'NASA JPL 為二至八年級設計紙直升機製作及試飛活動，請學生觀察旋轉與落下，修改設計後再測試。可用紙型做出原型，再自訂校園的測量問題。',
+    skills:['自我覺察','人際關係技巧','負責任的決定'],
+    steps:[
+      '國小可固定放手高度、紙材和摺法，比較同款紙直升機加一枚迴紋針前後的落地時間。',
+      '國中可交換放手及計時者，分開記錄各輪的三次測試。發現不一致時，先重述同伴觀察到的情形，檢查是否有人推了紙機，或在不同時刻開始計時，再決定如何重測。',
+      '查看學生能否引用至少兩筆紀錄說明選擇、列出一項固定條件，並記下採納哪一項同伴的查證建議。'
+    ],
+    source:'https://www.jpl.nasa.gov/edu/resources/lesson-plan/make-a-paper-mars-helicopter/',
+    materials:{title:'學生學習單與紙型（PDF）',href:'https://d2pn8kiwq2w21t.cloudfront.net/documents/paperhelicopter_worksheet.pdf'},
+    rights:'英文學生學習單與紙型由 NASA/JPL-Caltech 提供。'
+  },
+  {
     id:'oregon-state-schoolyard-quadrats', category:'生物', region:'國外',
     stages:['國中','高中'], language:'英文', kind:'樣方調查教案與學生學習單',
     title:'校園植物怎麼數？用樣方比較族群密度', provider:'美國奧勒岡州立大學・SMILE',
