@@ -2,6 +2,21 @@
 
 window.SEL_EXTERNAL_RESOURCES = [
   {
+    id:'epa-enviroatlas-wax-paper-watershed', category:'地球科學', region:'國外',
+    stages:['國小高年級','國中'], language:'英文', kind:'集水區模型課例與學生學習單',
+    title:'一滴雨流去哪裡？用模型追查集水區', provider:'美國環境保護署（US EPA）・EnviroAtlas',
+    summary:'美國環境保護署的課例用揉皺的蠟紙和噴水瓶模擬地形與降雨，請學生預測水往哪裡流、觀察水匯聚的位置，再用水流與地勢說明集水區。',
+    skills:['社會覺察','人際關係技巧','負責任的決定'], module:'EAR11',
+    steps:[
+      '國小高年級先由每位學生預測水會流向哪裡，再輪流操作與描畫水路。交換圖時重述同伴看到的流向，並用箭頭補畫一條共同確認的水路。',
+      '國中在同一模型上選兩個相鄰但位於稜線兩側的位置，分次輕噴並記下水沿哪側流動。若兩人的路徑判讀不同，先確認各自指的是哪個起點，再協議重測方法。',
+      '看學生能否在圖上標出起點、分水稜線及匯流位置，並記下一處依同伴觀察或重測結果而修正的箭頭。'
+    ],
+    source:'https://www.epa.gov/enviroatlas/exploring-your-watershed',
+    materials:{title:'蠟紙集水區模型學生學習單（PDF）',href:'https://www.epa.gov/sites/default/files/2017-12/documents/watershed_waxpaper_w_instr_eng.pdf'},
+    rights:'英文學習單由美國環境保護署提供，原檔標明可為教育目的重製。'
+  },
+  {
     id:'nasa-jpl-paper-rotor', category:'理化', region:'國外',
     stages:['國小中年級','國小高年級','國中'], language:'英文', kind:'工程探究教案與紙型學習單',
     title:'紙直升機的試飛｜用重測找下一個調整', provider:'NASA 噴射推進實驗室（JPL）教育資源',
